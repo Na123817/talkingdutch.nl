@@ -1493,6 +1493,26 @@
   html body #nrLoginModal .td-auth-note { font-size: 0.9rem; margin: 0 0 1rem; }
   html body #nrLoginModal .td-auth-sec { margin-top: 0.7rem; }
   html body #nrLoginModal [hidden] { display: none !important; }
+  /* Page entrance effects on background photos */
+  html body .page figure.page-photo > picture { display: block; position: absolute; inset: 0; overflow: hidden; }
+  @keyframes tdInHome    { from { scale: 1.25; filter: blur(14px); } to { scale: 1; filter: blur(0); } }
+  @keyframes tdInAbout   { from { opacity: 0; translate: 0 6%; scale: 1.12; } to { opacity: 1; translate: 0 0; scale: 1; } }
+  @keyframes tdInCourse  { from { scale: 1; filter: blur(6px); } to { scale: 1.1; filter: blur(0); } }
+  @keyframes tdInPack    { from { filter: blur(22px) brightness(1.8); } to { filter: blur(0) brightness(1); } }
+  @keyframes tdInSyl     { from { scale: 1.14; translate: -6% 0; } to { scale: 1.14; translate: 0 0; } }
+  @keyframes tdInFaq     { from { filter: brightness(0); scale: 1.12; } to { filter: brightness(1); scale: 1; } }
+  @keyframes tdInBlog    { from { rotate: -4deg; scale: 1.3; filter: blur(8px); } to { rotate: 0deg; scale: 1; filter: blur(0); } }
+  @keyframes tdInContact { from { scale: 1; filter: blur(16px); } to { scale: 1.1; filter: blur(0); } }
+  html body .page figure.page-photo > picture.td-enter { animation: 1.8s cubic-bezier(.2,.7,.2,1) both; }
+  html body #home        figure.page-photo > picture.td-enter { animation-name: tdInHome; }
+  html body #about       figure.page-photo > picture.td-enter { animation-name: tdInAbout; }
+  html body #courseware  figure.page-photo > picture.td-enter { animation-name: tdInCourse; }
+  html body #services    figure.page-photo > picture.td-enter { animation-name: tdInPack; }
+  html body #syllabus    figure.page-photo > picture.td-enter { animation-name: tdInSyl; }
+  html body #faq         figure.page-photo > picture.td-enter { animation-name: tdInFaq; }
+  html body #blog        figure.page-photo > picture.td-enter { animation-name: tdInBlog; }
+  html body #contact     figure.page-photo > picture.td-enter { animation-name: tdInContact; }
+  @media (prefers-reduced-motion: reduce) { html body .page figure.page-photo > picture.td-enter { animation: none !important; } }
   html body .footer-cta-text { margin: 0 0 0.6rem; font-size: 0.92rem; line-height: 1.55; color: rgba(240,220,184,0.75); }
   html body .footer-col-group a.footer-cta-btn { display: inline-flex; align-self: flex-start; padding: 0.7rem 1.3rem; border-radius: 999px; border: 1.5px solid rgba(240,120,30,0.9); background: rgba(240,120,30,0.16); color: #ffd9b0; font-weight: 600; transition: background .25s, transform .25s; }
   html body .footer-col-group a.footer-cta-btn:hover { background: rgba(240,120,30,0.32); color: #F0DCB8; transform: translateY(-2px); }
@@ -6779,5 +6799,18 @@ $('tdAuthForm').addEventListener('submit', async (ev) => {
   btn.disabled = false;
 });
 $('tdAuthLogout').addEventListener('click', async () => { if (await ready()) fb.signOut(auth); });
+</script>
+<script>
+/* Page entrance effects: replay the background animation each time a page opens */
+(function () {
+  function play(id) {
+    var p = document.querySelector('#' + id + ' figure.page-photo > picture'); if (!p) return;
+    p.classList.remove('td-enter'); void p.offsetWidth; p.classList.add('td-enter');
+  }
+  var orig = window.show;
+  if (typeof orig === 'function') window.show = function (id) { var r = orig.apply(this, arguments); try { play(id); } catch (e) {} return r; };
+  function first() { var a = document.querySelector('.page.active'); if (a) play(a.id); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', first); else first();
+})();
 </script>
 </body></html>
