@@ -1473,6 +1473,7 @@
   @media (max-width: 560px) { html body #home .aud-grid { grid-template-columns: 1fr; } }
   /* Reviews: centre an incomplete last row */
   @media (min-width: 900px) { html body .testimonials-grid { display: flex !important; flex-wrap: wrap; justify-content: center; } html body .testimonials-grid > .testimonial-card { flex: 0 0 calc((100% - 2 * var(--tg-gap, 25px)) / 3); } html body .testimonials-grid { --tg-gap: 25px; gap: var(--tg-gap) !important; } }
+  html body .testimonial-card .gflip-inner, html body .testimonial-card .gflip-front { height: 100% !important; }
   html body .footer-cta-text { margin: 0 0 0.6rem; font-size: 0.92rem; line-height: 1.55; color: rgba(240,220,184,0.75); }
   html body .footer-col-group a.footer-cta-btn { display: inline-flex; align-self: flex-start; padding: 0.7rem 1.3rem; border-radius: 999px; border: 1.5px solid rgba(240,120,30,0.9); background: rgba(240,120,30,0.16); color: #ffd9b0; font-weight: 600; transition: background .25s, transform .25s; }
   html body .footer-col-group a.footer-cta-btn:hover { background: rgba(240,120,30,0.32); color: #F0DCB8; transform: translateY(-2px); }
@@ -6629,5 +6630,24 @@ window.addEventListener('load', function () {
 <script>
 // Trial lesson: open the Google Calendar booking page
 window.bookTrial = function () { window.open('https://calendar.app.google/hLvrLxGvtNZg5TCt6', '_blank', 'noopener'); };
+</script>
+<script>
+// Reviews: every card gets the height of the tallest one
+(function () {
+  function even() {
+    var cards = [].slice.call(document.querySelectorAll('.testimonials-grid > .testimonial-card'));
+    if (!cards.length) return;
+    cards.forEach(function (c) { c.style.removeProperty('height'); c.style.removeProperty('min-height'); });
+    if (!cards[0].offsetParent) return;
+    var h = Math.max.apply(null, cards.map(function (c) { return c.getBoundingClientRect().height; }));
+    cards.forEach(function (c) { c.style.setProperty('min-height', h + 'px', 'important'); c.style.setProperty('height', h + 'px', 'important'); });
+  }
+  function run() { requestAnimationFrame(function () { requestAnimationFrame(even); }); }
+  window.addEventListener('load', run); window.addEventListener('resize', run);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  var _show = window.show;
+  if (typeof _show === 'function') window.show = function () { var r = _show.apply(this, arguments); setTimeout(run, 60); return r; };
+  run();
+})();
 </script>
 </body></html>
