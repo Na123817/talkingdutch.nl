@@ -1474,6 +1474,25 @@
   /* Reviews: centre an incomplete last row */
   @media (min-width: 900px) { html body .testimonials-grid { display: flex !important; flex-wrap: wrap; justify-content: center; } html body .testimonials-grid > .testimonial-card { flex: 0 0 calc((100% - 2 * var(--tg-gap, 25px)) / 3); } html body .testimonials-grid { --tg-gap: 25px; gap: var(--tg-gap) !important; } }
   html body .testimonial-card .gflip-inner, html body .testimonial-card .gflip-front { height: 100% !important; }
+  /* Firebase login */
+  html body #nrLoginModal form { display: flex; flex-direction: column; gap: 0.6rem; margin: 0; }
+  html body #nrLoginModal input { width: 100%; box-sizing: border-box; padding: 0.8rem 1rem; border-radius: 12px; border: 1px solid rgba(240,220,184,0.25); background: rgba(255,255,255,0.06); color: #F0DCB8; font: 400 0.98rem 'Barlow', sans-serif; outline: none; }
+  html body #nrLoginModal input:focus { border-color: rgba(240,120,30,0.9); }
+  html body #nrLoginModal input[hidden] { display: none; }
+  html body #nrLoginModal input::placeholder { color: rgba(240,220,184,0.5); }
+  html body .td-auth-google { display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%; padding: 0.8rem 1rem; border-radius: 999px; border: 1px solid rgba(240,220,184,0.35); background: #fff; color: #222; font: 600 0.95rem 'Barlow', sans-serif; cursor: pointer; }
+  html body .td-auth-google:hover { background: #f1f1f1; }
+  html body .td-auth-or { display: flex; align-items: center; gap: 0.8rem; margin: 1rem 0; color: rgba(240,220,184,0.6); font-size: 0.85rem; }
+  html body .td-auth-or::before, html body .td-auth-or::after { content: ""; flex: 1; height: 1px; background: rgba(240,220,184,0.2); }
+  html body #nrLoginModal .td-auth-msg { margin: 0; min-height: 0; font-size: 0.88rem; color: #ff9b7a; line-height: 1.4; }
+  html body #nrLoginModal .td-auth-msg.ok { color: #9be3a9; }
+  html body #nrLoginModal .td-auth-msg:empty { display: none; }
+  html body #nrLoginModal #tdAuthForgot, html body #nrLoginModal #tdAuthToggle { display: block; margin: 0.8rem auto 0; }
+  html body #nrLoginModal .td-auth-hi { margin: 0 0 0.2rem; font: 700 1.1rem 'Orbitron', sans-serif; color: #F0DCB8; }
+  html body #nrLoginModal .td-auth-email { margin: 0 0 1.2rem; font-size: 0.9rem; }
+  html body #nrLoginModal .td-auth-note { font-size: 0.9rem; margin: 0 0 1rem; }
+  html body #nrLoginModal .td-auth-sec { margin-top: 0.7rem; }
+  html body #nrLoginModal [hidden] { display: none !important; }
   html body .footer-cta-text { margin: 0 0 0.6rem; font-size: 0.92rem; line-height: 1.55; color: rgba(240,220,184,0.75); }
   html body .footer-col-group a.footer-cta-btn { display: inline-flex; align-self: flex-start; padding: 0.7rem 1.3rem; border-radius: 999px; border: 1.5px solid rgba(240,120,30,0.9); background: rgba(240,120,30,0.16); color: #ffd9b0; font-weight: 600; transition: background .25s, transform .25s; }
   html body .footer-col-group a.footer-cta-btn:hover { background: rgba(240,120,30,0.32); color: #F0DCB8; transform: translateY(-2px); }
@@ -6279,9 +6298,27 @@ f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&d
 <div class="nr-panel nr-modal" id="nrLoginModal" role="dialog" aria-label="Talking Dutch-account" hidden>
   <button type="button" class="nr-x" data-close aria-label="Sluiten">&times;</button>
   <h3>Talking Dutch-account</h3>
-  <p>Je persoonlijke voortgangstracker is een privélink die Jonathan met je heeft gedeeld toen je met lessen begon. Kun je hem niet vinden? Stuur me een bericht en ik stuur hem opnieuw.</p>
-  <a class="nr-cta" href="https://wa.me/31614479334" target="_blank" rel="noopener noreferrer">Inloggen</a>
-  <button type="button" class="nr-link" id="nrLoginToRegister">Nog geen account? Registreren</button>
+  <div id="tdAuthForms">
+    <button type="button" class="td-auth-google" id="tdAuthGoogle"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Doorgaan met Google</span></button>
+    <div class="td-auth-or"><span>of</span></div>
+    <form id="tdAuthForm" novalidate>
+      <input type="text" id="tdAuthName" placeholder="Naam" autocomplete="name" hidden>
+      <input type="email" id="tdAuthEmail" placeholder="E-mail" autocomplete="email" required>
+      <input type="password" id="tdAuthPw" placeholder="Wachtwoord" autocomplete="current-password" required>
+      <p class="td-auth-msg" id="tdAuthMsg" role="alert"></p>
+      <button type="submit" class="nr-cta" id="tdAuthSubmit">Inloggen</button>
+    </form>
+    <button type="button" class="nr-link" id="tdAuthForgot">Wachtwoord vergeten?</button>
+    <button type="button" class="nr-link" id="tdAuthToggle">Nog geen account? Maak er een aan</button>
+  </div>
+  <div id="tdAuthAccount" hidden>
+    <p class="td-auth-hi" id="tdAuthHi"></p>
+    <p class="td-auth-email" id="tdAuthWho"></p>
+    <a class="nr-cta" id="tdAuthTracker" href="#" target="_blank" rel="noopener" hidden>Mijn voortgangstracker</a>
+    <p class="td-auth-note" id="tdAuthNoTracker">Je voortgangstracker wordt hier gekoppeld zodra Jonathan je account heeft verbonden.</p>
+    <button type="button" class="nr-cta td-auth-sec" id="tdAuthBook">Les boeken</button>
+    <button type="button" class="nr-link" id="tdAuthLogout">Uitloggen</button>
+  </div>
 </div>
 
 <aside class="nr-panel nr-drawer" id="nrCartDrawer" role="dialog" aria-label="Je winkelwagen" hidden>
@@ -6362,7 +6399,6 @@ f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&d
 
   // ── Login / Register ──
   $('nrLoginBtn').addEventListener('click', function () { open('nrLoginModal'); });
-  $('nrLoginToRegister').addEventListener('click', function () { closeAll(); show('contact'); });
 
   // ── Useful links ──
   $('nrLinksBtn').addEventListener('click', function () {
@@ -6654,5 +6690,92 @@ window.bookTrial = function () { window.open('https://calendar.app.google/hLvrLx
   if (typeof _show === 'function') window.show = function () { var r = _show.apply(this, arguments); setTimeout(run, 60); return r; };
   run();
 })();
+</script>
+<script type="module">
+/* Talking Dutch accounts (Firebase Authentication) */
+const T = {"title": "Talking Dutch-account", "close": "Sluiten", "google": "Doorgaan met Google", "or_": "of", "name": "Naam", "email": "E-mail", "pw": "Wachtwoord", "login": "Inloggen", "register": "Account aanmaken", "toReg": "Nog geen account? Maak er een aan", "toLogin": "Al een account? Inloggen", "forgot": "Wachtwoord vergeten?", "reset": "Stuur resetlink", "back": "Terug naar inloggen", "hi": "Hoi", "tracker": "Mijn voortgangstracker", "notracker": "Je voortgangstracker wordt hier gekoppeld zodra Jonathan je account heeft verbonden.", "book": "Les boeken", "logout": "Uitloggen", "resetSent": "Check je inbox: we hebben een link gestuurd om je wachtwoord te resetten.", "e_cred": "E-mail of wachtwoord klopt niet.", "e_used": "Er bestaat al een account met dit e-mailadres. Log in.", "e_weak": "Kies een wachtwoord van minstens 6 tekens.", "e_mail": "Vul een geldig e-mailadres in.", "e_many": "Te veel pogingen. Probeer het later opnieuw.", "e_gen": "Er ging iets mis. Probeer het opnieuw.", "e_load": "Inloggen is nu niet beschikbaar. Probeer het later opnieuw.", "pillLogin": "Inloggen", "account": "Account"};
+/* Students' progress trackers, by login email (lowercase): "email": "https://…" */
+const TD_TRACKERS = {};
+const $ = (id) => document.getElementById(id);
+let mode = 'login', auth = null, fb = null;
+const msg = (t, ok) => { const m = $('tdAuthMsg'); m.textContent = t || ''; m.classList.toggle('ok', !!ok); };
+function setMode(m) {
+  mode = m; msg('');
+  $('tdAuthName').hidden = m !== 'register';
+  $('tdAuthPw').hidden = m === 'reset';
+  $('tdAuthPw').autocomplete = m === 'register' ? 'new-password' : 'current-password';
+  $('tdAuthSubmit').textContent = m === 'register' ? T.register : m === 'reset' ? T.reset : T.login;
+  $('tdAuthForgot').hidden = m !== 'login';
+  $('tdAuthToggle').textContent = m === 'login' ? T.toReg : m === 'register' ? T.toLogin : T.back;
+}
+function errText(e) {
+  const c = (e && e.code) || '';
+  if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return T.e_cred;
+  if (/email-already-in-use/.test(c)) return T.e_used;
+  if (/weak-password/.test(c)) return T.e_weak;
+  if (/invalid-email|missing-email/.test(c)) return T.e_mail;
+  if (/too-many-requests/.test(c)) return T.e_many;
+  if (/popup-closed-by-user|cancelled-popup-request/.test(c)) return '';
+  return T.e_gen;
+}
+function render(user) {
+  const pill = $('nrLoginBtn'), menuLogin = document.querySelectorAll('#nrLinksMenu [data-act="login"]');
+  $('tdAuthForms').hidden = !!user; $('tdAuthAccount').hidden = !user;
+  if (user) {
+    const first = (user.displayName || user.email || '').split(/[ @]/)[0];
+    pill.textContent = first ? first.slice(0, 14) : T.account;
+    menuLogin.forEach(a => a.textContent = T.account);
+    $('tdAuthHi').textContent = T.hi + (first ? ' ' + first : '') + '!';
+    $('tdAuthWho').textContent = user.email || '';
+    const url = TD_TRACKERS[(user.email || '').toLowerCase()];
+    $('tdAuthTracker').hidden = !url; if (url) $('tdAuthTracker').href = url;
+    $('tdAuthNoTracker').hidden = !!url;
+  } else {
+    pill.textContent = T.pillLogin; menuLogin.forEach(a => a.textContent = T.pillLogin); setMode('login');
+  }
+}
+$('tdAuthToggle').addEventListener('click', () => setMode(mode === 'login' ? 'register' : 'login'));
+$('tdAuthForgot').addEventListener('click', () => setMode('reset'));
+$('tdAuthBook').addEventListener('click', () => { document.querySelectorAll('[data-close]').forEach(b => b.closest('#nrLoginModal') && b.click()); show('contact'); });
+async function ready() {
+  if (auth) return true;
+  try {
+    const [{ initializeApp }, A] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js')]);
+    fb = A;
+    const app = initializeApp({
+      apiKey: "AIzaSyCvvdwhotsPwpJOFYvYPObR5cLr7EYW-ps",
+      authDomain: "talking-dutch.firebaseapp.com",
+      projectId: "talking-dutch",
+      storageBucket: "talking-dutch.firebasestorage.app",
+      messagingSenderId: "533471943500",
+      appId: "1:533471943500:web:04f6c01b32497723f60de9"
+    });
+    auth = A.getAuth(app); auth.languageCode = 'nl';
+    A.onAuthStateChanged(auth, render);
+    return true;
+  } catch (e) { msg(T.e_load); return false; }
+}
+ready();
+$('tdAuthGoogle').addEventListener('click', async () => {
+  msg(''); if (!(await ready())) return;
+  try { await fb.signInWithPopup(auth, new fb.GoogleAuthProvider()); } catch (e) { msg(errText(e)); }
+});
+$('tdAuthForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault(); msg(''); if (!(await ready())) return;
+  const email = $('tdAuthEmail').value.trim(), pw = $('tdAuthPw').value, name = $('tdAuthName').value.trim();
+  const btn = $('tdAuthSubmit'); btn.disabled = true;
+  try {
+    if (mode === 'reset') { await fb.sendPasswordResetEmail(auth, email); msg(T.resetSent, true); }
+    else if (mode === 'register') {
+      const cred = await fb.createUserWithEmailAndPassword(auth, email, pw);
+      if (name) { await fb.updateProfile(cred.user, { displayName: name }); render(cred.user); }
+    } else { await fb.signInWithEmailAndPassword(auth, email, pw); }
+    $('tdAuthPw').value = '';
+  } catch (e) { msg(errText(e)); }
+  btn.disabled = false;
+});
+$('tdAuthLogout').addEventListener('click', async () => { if (await ready()) fb.signOut(auth); });
 </script>
 </body></html>
