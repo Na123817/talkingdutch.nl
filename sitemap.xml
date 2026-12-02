@@ -9,4 +9,36 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://talkingdutch.nl/inburgering-nt2.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talkingdutch.com/dutch-civic-integration-nt2.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://talkingdutch.nl/inburgering-nt2.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkingdutch.com/dutch-civic-integration-nt2.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://talkingdutch.nl/wonen-en-werken-in-nederland.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talkingdutch.com/living-in-the-netherlands.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://talkingdutch.nl/wonen-en-werken-in-nederland.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkingdutch.com/living-in-the-netherlands.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://talkingdutch.nl/nederlands-voor-je-werk.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talkingdutch.com/dutch-for-work.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://talkingdutch.nl/nederlands-voor-je-werk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkingdutch.com/dutch-for-work.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://talkingdutch.nl/nederlands-voor-beginners.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talkingdutch.com/dutch-for-beginners.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://talkingdutch.nl/nederlands-voor-beginners.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkingdutch.com/dutch-for-beginners.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
