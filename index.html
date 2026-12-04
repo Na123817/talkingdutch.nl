@@ -132,7 +132,7 @@
    "name": "Kan ik in termijnen betalen?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Ja. Het pakket van 200 uur kun je in 4 termijnen van €850 betalen, en het pakket van 300 uur in 6 termijnen van €800."
+    "text": "Ja. Het pakket van 150 uur kun je in 3 termijnen van €875 betalen."
    }
   },
   {
@@ -246,20 +246,10 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Lespakket Nederlands van 200 uur",
-          "description": "200 online privélessen Nederlands van 60 minuten via Google Meet."
+          "name": "Lespakket Nederlands van 150 uur",
+          "description": "150 privélessen Nederlands van 60 minuten online via Google Meet."
         },
-        "price": "3400",
-        "priceCurrency": "EUR"
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Lespakket Nederlands van 300 uur",
-          "description": "300 online privélessen Nederlands van 60 minuten via Google Meet."
-        },
-        "price": "4800",
+        "price": "2625",
         "priceCurrency": "EUR"
       },
       {
@@ -1535,6 +1525,8 @@
   html body #home .aud-section .hero-cta { margin-top: 2rem !important; }
   html body #syllabus .page-content > .syl-head { order: -1 !important; margin-bottom: 2rem; }
   html body #contact .booking-section .booking-step-num { color: #F0781E !important; -webkit-text-fill-color: #F0781E !important; }
+  html body #services .pkg-intro { text-align: center; max-width: 900px; margin: 0 auto 3.5rem; }
+  html body #services .pkg-intro p { text-align: center !important; margin-top: 1.2rem !important; }
   html body .footer-cta-text { margin: 0 0 0.6rem; font-size: 0.92rem; line-height: 1.55; color: rgba(240,220,184,0.75); }
   html body .footer-col-group a.footer-cta-btn { display: inline-flex; align-self: flex-start; padding: 0.7rem 1.3rem; border-radius: 999px; border: 1.5px solid rgba(240,120,30,0.9); background: rgba(240,120,30,0.16); color: #ffd9b0; font-weight: 600; transition: background .25s, transform .25s; }
   html body .footer-col-group a.footer-cta-btn:hover { background: rgba(240,120,30,0.32); color: #F0DCB8; transform: translateY(-2px); }
@@ -3434,17 +3426,7 @@
 
   
   <!-- ── PACKAGE DEALS ── -->
-  <div class="home-section" style="padding-top:1.5rem;">
-    <div class="home-section-label">Tarieven</div>
-    <h2 class="home-section-title">Lespakketten &amp; Tarieven Nederlands</h2>
-
-    <p style="font-family:'Barlow',sans-serif;font-size:0.95rem;color:var(--muted);line-height:1.8;max-width:820px;margin:2rem auto 0;">
-      Begin met één les of boek meteen een volledige stap naar het volgende niveau. Hoe meer uren je boekt, hoe minder je per uur betaalt. Elke les duurt een volle 60 minuten, live via Google Meet, van maandag tot en met zaterdag, op tijden die jou uitkomen (tijd Amsterdam).
-    </p>
-
-    <div style="text-align:center;margin-top:2rem;"><button class="booking-gcal-btn td-pill" type="button" onclick="show(\'services\')">Bekijk alle pakketten</button></div>
-
-  </div>
+  
 
 </div>
 
@@ -3571,6 +3553,13 @@
     <div class="page-head"><div class="page-title" id="servicesTitle"></div>
     <p class="page-sub">Cursussen voor inburgering, studeren of reizen, gem. €20 p/uur</p></div>
     
+    <div class="pkg-intro">
+      <div class="home-section-label">Tarieven</div>
+      <h2 class="home-section-title">Lespakketten &amp; Tarieven Nederlands</h2>
+      <p style="font-family:'Barlow',sans-serif;font-size:0.95rem;color:var(--muted);line-height:1.8;max-width:820px;margin:2rem auto 0;">
+      Begin met één les of boek meteen een volledige stap naar het volgende niveau. Hoe meer uren je boekt, hoe minder je per uur betaalt. Elke les duurt een volle 60 minuten, live via Google Meet, van maandag tot en met zaterdag, op tijden die jou uitkomen (tijd Amsterdam).
+    </p>
+    </div>
     <div class="services-layout">
       <div class="services-left">
         <div class="services-label">Diensten</div>
@@ -3862,67 +3851,34 @@
         </div>
       </div>
 
-      <div class="price-card">
-        <div class="gflip-inner">
-          <div class="gflip-front">
-            <div class="price-days">200 Uur</div>
-            <div class="price-trial">Eén stap op B-niveau</div>
-            <div class="price-amount"><span class="dollar">€</span><span class="big">3.400</span></div>
-            <div class="price-per">/200 Uur via Google Meet</div>
-            <div class="price-tier">200-uurspakket</div>
-            <button class="btn-purchase" onclick="addToCart('200 Uur - €3.400')">Bestellen</button>
-            <p class="price-note">Een volledige stap: A2 → B1, B1 → B2 of B2 → C1.</p>
-            <ul class="price-features">
-              <li>A2 → B1, B1 → B2 of B2 → C1</li>
-              <li>Betaal in 4 termijnen van €850</li>
-              <li>Certificaat als je klaar bent</li>
-            </ul>
-          </div>
-          <div class="gflip-back">
-            <div class="price-days">200 Uur</div>
-            <div class="price-trial">Eén stap op B-niveau</div>
-            <div class="price-amount"><span class="dollar">€</span><span class="big">3.400</span></div>
-            <div class="price-per">/200 Uur via Google Meet</div>
-            <div class="price-tier">200-uurspakket</div>
-            <button class="btn-purchase" onclick="addToCart('200 Uur - €3.400')">Bestellen</button>
-            <p class="price-note">Een volledige stap: A2 → B1, B1 → B2 of B2 → C1.</p>
-            <ul class="price-features">
-              <li>200 lessen van 60 minuten</li>
-              <li>€17 per uur · bespaar 32%</li>
-              <li>Ongeveer 15 maanden, 3 per week</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
       <div class="price-card featured">
         <div class="gflip-inner">
           <div class="gflip-front">
-            <div class="price-days">300 Uur</div>
+            <div class="price-days">150 Uur</div>
             <div class="price-trial">Beste prijs per uur</div>
-            <div class="price-amount"><span class="dollar">€</span><span class="big">4.800</span></div>
-            <div class="price-per">/300 Uur via Google Meet</div>
-            <div class="price-tier">300-uurspakket</div>
-            <button class="btn-purchase" onclick="addToCart('300 Uur - €4.800')">Bestellen</button>
-            <p class="price-note">De volledige stap C1 → C2, of twee stappen in je eigen tempo.</p>
+            <div class="price-amount"><span class="dollar">€</span><span class="big">2.625</span></div>
+            <div class="price-per">/150 Uur via Google Meet</div>
+            <div class="price-tier">150-uurspakket</div>
+            <button class="btn-purchase" onclick="addToCart('150 Uur - €2.625')">Bestellen</button>
+            <p class="price-note">Ons grootste pakket. Extra uren kun je altijd bijkopen.</p>
             <ul class="price-features">
-              <li>De volledige stap C1 → C2</li>
-              <li>Betaal in 6 termijnen van €800</li>
+              <li>Het grootste deel van een stap op B- of C-niveau</li>
+              <li>Betaal in 3 termijnen van €875</li>
               <li>Certificaat als je klaar bent</li>
             </ul>
           </div>
           <div class="gflip-back">
-            <div class="price-days">300 Uur</div>
+            <div class="price-days">150 Uur</div>
             <div class="price-trial">Beste prijs per uur</div>
-            <div class="price-amount"><span class="dollar">€</span><span class="big">4.800</span></div>
-            <div class="price-per">/300 Uur via Google Meet</div>
-            <div class="price-tier">300-uurspakket</div>
-            <button class="btn-purchase" onclick="addToCart('300 Uur - €4.800')">Bestellen</button>
-            <p class="price-note">De volledige stap C1 → C2, of twee stappen in je eigen tempo.</p>
+            <div class="price-amount"><span class="dollar">€</span><span class="big">2.625</span></div>
+            <div class="price-per">/150 Uur via Google Meet</div>
+            <div class="price-tier">150-uurspakket</div>
+            <button class="btn-purchase" onclick="addToCart('150 Uur - €2.625')">Bestellen</button>
+            <p class="price-note">Ons grootste pakket. Extra uren kun je altijd bijkopen.</p>
             <ul class="price-features">
-              <li>300 lessen van 60 minuten</li>
-              <li>€16 per uur · bespaar 36%</li>
-              <li>Ongeveer 2 jaar, 3 per week</li>
+              <li>150 lessen van 60 minuten</li>
+              <li>€17,50 per uur · bespaar 30%</li>
+              <li>Ongeveer 12 maanden, 3 per week</li>
             </ul>
           </div>
         </div>
@@ -3981,18 +3937,11 @@
             <td data-label="Looptijd">Ongeveer 8 maanden</td>
           </tr>
           <tr>
-            <td data-label="Pakket" class="pt-pkg">200 uur (één stap op B-niveau)</td>
-            <td data-label="Totaalprijs" class="pt-price">€3.400</td>
-            <td data-label="Per uur">€17</td>
-            <td data-label="Lessen">200 lessen van 60 min</td>
-            <td data-label="Looptijd">Ongeveer 15 maanden</td>
-          </tr>
-          <tr class="pt-featured">
-            <td data-label="Pakket" class="pt-pkg">300 uur (C1 → C2)</td>
-            <td data-label="Totaalprijs" class="pt-price">€4.800</td>
-            <td data-label="Per uur">€16</td>
-            <td data-label="Lessen">300 lessen van 60 min</td>
-            <td data-label="Looptijd">Ongeveer 2 jaar</td>
+            <td data-label="Pakket" class="pt-pkg">150 uur (grootste pakket)</td>
+            <td data-label="Totaalprijs" class="pt-price">€2.625</td>
+            <td data-label="Per uur">€17,50</td>
+            <td data-label="Lessen">150 lessen van 60 min</td>
+            <td data-label="Looptijd">Ongeveer 12 maanden</td>
           </tr>
         </tbody>
       </table>
@@ -4355,7 +4304,7 @@
     <div class="toc-panel" id="toc-a2b1">
       <div class="toc-step-intro">
         <div class="toc-step-goal">Je redt je op je werk en in de samenleving, volgt het nieuws en haalt het inburgeringsexamen op B1.</div>
-        <div class="toc-step-meta"><span class="tsm-chip">Ongeveer 200 uur</span><span class="tsm-chip">50 modules van 4 lessen</span><span class="tsm-chip">2 × 100 uur of 1 × 200 uur</span></div>
+        <div class="toc-step-meta"><span class="tsm-chip">Ongeveer 200 uur</span><span class="tsm-chip">50 modules van 4 lessen</span><span class="tsm-chip">2 × 100 uur, of 150 + 50 uur</span></div>
       </div>
 
       <div class="toc-module">
@@ -4497,7 +4446,7 @@
     <div class="toc-panel" id="toc-b1b2">
       <div class="toc-step-intro">
         <div class="toc-step-goal">Je spreekt vloeiend over de meeste onderwerpen, leest de krant en werkt in het Nederlands.</div>
-        <div class="toc-step-meta"><span class="tsm-chip">Ongeveer 200 uur</span><span class="tsm-chip">50 modules van 4 lessen</span><span class="tsm-chip">2 × 100 uur of 1 × 200 uur</span></div>
+        <div class="toc-step-meta"><span class="tsm-chip">Ongeveer 200 uur</span><span class="tsm-chip">50 modules van 4 lessen</span><span class="tsm-chip">2 × 100 uur, of 150 + 50 uur</span></div>
       </div>
 
       <div class="toc-module">
@@ -4640,7 +4589,7 @@
     <div class="toc-panel" id="toc-b2c1">
       <div class="toc-step-intro">
         <div class="toc-step-goal">Je gebruikt Nederlands met vertrouwen op academisch en professioneel niveau.</div>
-        <div class="toc-step-meta"><span class="tsm-chip">Ongeveer 200 uur</span><span class="tsm-chip">50 modules van 4 lessen</span><span class="tsm-chip">2 × 100 uur of 1 × 200 uur</span></div>
+        <div class="toc-step-meta"><span class="tsm-chip">Ongeveer 200 uur</span><span class="tsm-chip">50 modules van 4 lessen</span><span class="tsm-chip">2 × 100 uur, of 150 + 50 uur</span></div>
       </div>
 
       <div class="toc-module">
@@ -4781,7 +4730,7 @@
     <div class="toc-panel" id="toc-c1c2">
       <div class="toc-step-intro">
         <div class="toc-step-goal">Bijna moedertaalniveau: subtiel, spontaan en met je eigen stijl.</div>
-        <div class="toc-step-meta"><span class="tsm-chip">Ongeveer 300 uur</span><span class="tsm-chip">75 modules van 4 lessen</span><span class="tsm-chip">3 × 100 uur of 1 × 300 uur</span></div>
+        <div class="toc-step-meta"><span class="tsm-chip">Ongeveer 300 uur</span><span class="tsm-chip">75 modules van 4 lessen</span><span class="tsm-chip">2 × 150 uur</span></div>
       </div>
 
       <div class="toc-module">
@@ -4973,7 +4922,7 @@
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">Kan ik in termijnen betalen? <span class="arrow">▼</span></div>
-      <div class="faq-a">Ja. Het pakket van 200 uur kun je in 4 termijnen van €850 betalen, en het pakket van 300 uur in 6 termijnen van €800.</div>
+      <div class="faq-a">Ja. Het pakket van 150 uur kun je in 3 termijnen van €875 betalen.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">Welke betaalmethoden accepteer je? <span class="arrow">▼</span></div>
@@ -4981,7 +4930,7 @@
     </div>
     </div>
     <aside class="faq-aside"><div class="fa-kicker">Nog vragen?</div><div class="fa-title">Vind je antwoord</div><p>Stuur me je vraag — ik help je graag kiezen voor het juiste niveau, pakket of examentraject.</p></aside>
-    <div class="page-cta"><button onclick="bookTrial()" class="btn-cta">Contact</button></div>
+    <div class="page-cta"><button onclick="show('home'); setTimeout(function(){window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'smooth'});}, 450);" class="btn-cta">Contact</button></div>
   </div>
 </div>
 
@@ -5985,8 +5934,7 @@
                   <option value="25 Uur - €550">25 Uur — €550</option>
                   <option value="50 Uur - €1.050">50 Uur — €1.050</option>
                   <option value="100 Uur - €1.900">100 Uur — €1.900</option>
-                  <option value="200 Uur - €3.400">200 Uur — €3.400</option>
-                  <option value="300 Uur - €4.800">300 Uur — €4.800</option>
+                                    <option value="150 Uur - €2.625">150 Uur — €2.625</option>
                   <option value="Nog niet zeker">Nog niet zeker</option>
                 </select>
               </div>
@@ -6038,14 +5986,6 @@
 
           <div class="payment-method-card">
             <div class="payment-method-icon">
-              <span class="pm-logo"><svg height="22" width="22" viewBox="0 0 24 24" fill="#191C1F" aria-hidden="true"><path d="M20.9133 6.9566C20.9133 3.1208 17.7898 0 13.9503 0H2.424v3.8605h10.9782c1.7376 0 3.177 1.3651 3.2087 3.043.016.84-.2994 1.633-.8878 2.2324-.5886.5998-1.375.9303-2.2144.9303H9.2322a.2756.2756 0 0 0-.2755.2752v3.431c0 .0585.018.1142.052.1612L16.2646 24h5.3114l-7.2727-10.094c3.6625-.1838 6.61-3.2612 6.61-6.9494zM6.8943 5.9229H2.424V24h4.4704z"/></svg></span>
-            </div>
-            <div class="payment-method-name">Revolut</div>
-            <div class="payment-method-detail"><a href="https://revolut.me/jonath4uch" target="_blank" rel="noopener">revolut.me/jonath4uch</a></div>
-          </div>
-
-          <div class="payment-method-card">
-            <div class="payment-method-icon">
               <span class="pm-logo pm-logo-plain"><img src="pay-iban.png" alt="IBAN bank transfer" width="29" height="28"></span>
             </div>
             <div class="payment-method-name">Bankoverschrijving (IBAN)</div>
@@ -6054,18 +5994,18 @@
 
           <div class="payment-method-card">
             <div class="payment-method-icon">
-              <span class="pm-logo"><span class="pm-word" style="color:#CC0066">iDEAL</span></span>
+              <span class="pm-logo"><span class="pm-word" style="color:#CC0066">iDEAL</span></span><span class="pm-logo"><span class="pm-word" style="color:#1D1D1B">wero</span></span>
             </div>
-            <div class="payment-method-name">iDEAL</div>
-            <div class="payment-method-detail">Voor Nederlandse bankrekeningen. Ik mail je een betaallink zodra je boeking is bevestigd.</div>
+            <div class="payment-method-name">iDEAL | Wero</div>
+            <div class="payment-method-detail">Voor Nederlandse en Europese bankrekeningen, met iDEAL of Wero. Ik mail je een betaallink zodra je boeking bevestigd is.</div>
           </div>
 
           <div class="payment-method-card">
             <div class="payment-method-icon">
-              <span class="pm-logo"><span class="pm-word" style="color:#1D1D1B">wero</span></span>
+              <span class="pm-logo"><svg height="22" width="22" viewBox="0 0 24 24" fill="#191C1F" aria-hidden="true"><path d="M20.9133 6.9566C20.9133 3.1208 17.7898 0 13.9503 0H2.424v3.8605h10.9782c1.7376 0 3.177 1.3651 3.2087 3.043.016.84-.2994 1.633-.8878 2.2324-.5886.5998-1.375.9303-2.2144.9303H9.2322a.2756.2756 0 0 0-.2755.2752v3.431c0 .0585.018.1142.052.1612L16.2646 24h5.3114l-7.2727-10.094c3.6625-.1838 6.61-3.2612 6.61-6.9494zM6.8943 5.9229H2.424V24h4.4704z"/></svg></span>
             </div>
-            <div class="payment-method-name">Wero</div>
-            <div class="payment-method-detail">Op aanvraag. Ik mail je de details.</div>
+            <div class="payment-method-name">Revolut</div>
+            <div class="payment-method-detail"><a href="https://revolut.me/jonath4uch" target="_blank" rel="noopener">revolut.me/jonath4uch</a></div>
           </div>
 
         </div>
