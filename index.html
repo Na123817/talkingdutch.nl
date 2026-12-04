@@ -140,7 +140,7 @@
    "name": "Welke betaalmethoden accepteer je?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "PayPal, kaart (via de PayPal-link, geen account nodig), Revolut, iDEAL voor Nederlandse bankrekeningen en Wero. Gegevens voor een bankoverschrijving stuur ik op aanvraag."
+    "text": "Online via Stripe (iDEAL, kaart, Apple Pay, Google Pay of PayPal), PayPal, Revolut, iDEAL voor Nederlandse bankrekeningen en Wero. Gegevens voor een bankoverschrijving stuur ik op aanvraag."
    }
   }
  ]
@@ -1443,7 +1443,8 @@
   html body .ts-cur { border-left: 3px solid #F0DCB8 !important; margin-left: 2px !important; box-shadow: none; }
   html body .payment-method-icon .pm-logo.pm-logo-plain { background: none; box-shadow: none; padding: 0; min-width: 0; height: 28px; }
   html body .payment-method-icon .pm-logo-plain img { height: 28px; width: auto; display: block; }
-  @media (min-width: 1200px) { html body .page .page-sub { white-space: nowrap !important; max-width: none !important; width: auto !important; margin-left: -300px !important; margin-right: -300px !important; text-align: center !important; } }
+  @media (min-width: 1200px) { html body .page .page-sub { white-space: nowrap !important; max-width: calc(100vw - 2rem) !important; width: max-content !important; margin-left: 0 !important; margin-right: 0 !important; position: relative; left: 50%; translate: -50% 0; text-align: center !important; } }
+  html body .page figure.page-photo { overflow: hidden; }
   /* Pillars under "How I Teach" on the Syllabus page */
   html body #syllabus .syl-pillars { margin-top: 2.4rem; }
   html body #syllabus .syl-pillars .services-pillars { display: flex; flex-direction: column; gap: 1.1rem; width: fit-content; max-width: 560px; margin: 0 auto; }
@@ -5164,7 +5165,7 @@
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">Welke betaalmethoden accepteer je? <span class="arrow">▼</span></div>
-      <div class="faq-a">PayPal, kaart (via de PayPal-link, geen account nodig), Revolut, iDEAL voor Nederlandse bankrekeningen en Wero. Gegevens voor een bankoverschrijving stuur ik op aanvraag.</div>
+      <div class="faq-a">Online via Stripe (iDEAL, kaart, Apple Pay, Google Pay of PayPal), PayPal, Revolut, iDEAL voor Nederlandse bankrekeningen en Wero. Gegevens voor een bankoverschrijving stuur ik op aanvraag.</div>
     </div>
     </div>
     <aside class="faq-aside"><div class="fa-kicker">Nog vragen?</div><div class="fa-title">Vind je antwoord</div><p>Stuur me je vraag — ik help je graag kiezen voor het juiste niveau, pakket of examentraject.</p></aside>
@@ -5929,7 +5930,7 @@
       <div class="blog-outro">
         <div class="blog-outro-kicker">Aan de slag</div>
         <h3>Klaar om het zelf te proberen?</h3>
-        <p>Kies een artikel hieronder om je op weg te helpen, en zet daarna de volgende stap: een proefles van 30 minuten waarin we samen kijken waar jij nu staat en welk pakket het best bij je doelen past.</p>
+        <p>Lees een van de artikelen hierboven, en zet daarna de volgende stap: een proefles van 30 minuten waarin we samen kijken waar jij nu staat en welk pakket het best bij je doelen past.</p>
       </div>
       <div class="page-cta"><button onclick="bookTrial()" class="btn-cta">Boek een proefles</button></div>
     </div>
@@ -6101,6 +6102,14 @@
         <div class="home-section-label">Hoe te betalen</div>
         <h2 class="payment-methods-title">Betaalmethoden</h2>
         <div class="payment-methods-grid">
+
+          <div class="payment-method-card">
+            <div class="payment-method-icon">
+              <span class="pm-logo"><span class="pm-word" style="color:#635BFF">stripe</span></span>
+            </div>
+            <div class="payment-method-name">Stripe</div>
+            <div class="payment-method-detail">Betaal online met iDEAL, kaart, Apple Pay, Google Pay of PayPal via een beveiligde Stripe-betaallink.</div>
+          </div>
 
           <div class="payment-method-card">
             <div class="payment-method-icon">
