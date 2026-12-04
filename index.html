@@ -1523,6 +1523,16 @@
   html body #services.page.page .services-grid { grid-template-columns: repeat(3, 1fr) !important; max-width: 980px !important; }
   @media (max-width: 760px) { html body #services.page.page .services-grid { grid-template-columns: 1fr !important; } }
   html body #courseware.page .cw-end { margin-top: -2rem; }
+  /* Merged Who it's for + How it works */
+  html body #home .aud-card { min-height: 0 !important; padding: 1.3rem 1.4rem !important; gap: 0.9rem !important; justify-content: space-between; }
+  html body #home .aud-card .aud-title { font-size: 1.02rem; }
+  html body #home .aud-card::after { content: "→"; position: absolute; right: 1.2rem; bottom: 1.05rem; color: #F0781E; font-size: 1.1rem; transition: transform .2s; }
+  html body #home .aud-card:hover::after { transform: translateX(4px); }
+  html body #home .aud-card { position: relative; }
+  html body #home .aud-facts { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 0.6rem; padding: 0; margin: 2.2rem auto 0; max-width: 980px; }
+  html body #home .aud-facts li { padding: 0.45rem 0.95rem; border: 1px solid rgba(240,220,184,0.18); border-radius: 999px; background: rgba(255,255,255,0.03); color: rgba(240,220,184,0.88); font-size: 0.9rem; }
+  html body #home .aud-facts li::before { content: "✓ "; color: #F0781E; }
+  html body #home .aud-section .hero-cta { margin-top: 2rem !important; }
   html body .footer-cta-text { margin: 0 0 0.6rem; font-size: 0.92rem; line-height: 1.55; color: rgba(240,220,184,0.75); }
   html body .footer-col-group a.footer-cta-btn { display: inline-flex; align-self: flex-start; padding: 0.7rem 1.3rem; border-radius: 999px; border: 1.5px solid rgba(240,120,30,0.9); background: rgba(240,120,30,0.16); color: #ffd9b0; font-weight: 600; transition: background .25s, transform .25s; }
   html body .footer-col-group a.footer-cta-btn:hover { background: rgba(240,120,30,0.32); color: #F0DCB8; transform: translateY(-2px); }
@@ -3411,93 +3421,16 @@
     <div class="home-section-label">Voor wie</div>
     <h2 class="home-section-title">Vind jouw startpunt</h2>
     <div class="aud-grid">
-      <a class="aud-card" href="inburgering-nt2.html"><span class="aud-title">Inburgering &amp; NT2</span><span class="aud-desc">Bereid je voor op het inburgeringsexamen of het Staatsexamen NT2.</span><span class="aud-level">A2 – B2</span></a>
-      <a class="aud-card" href="wonen-en-werken-in-nederland.html"><span class="aud-title">Wonen &amp; werken in Nederland</span><span class="aud-desc">Praktisch Nederlands voor het dagelijks leven, afspraken en je werk.</span><span class="aud-level">A1 – B1</span></a>
-      <a class="aud-card" href="nederlands-voor-je-werk.html"><span class="aud-title">Nederlands voor je werk</span><span class="aud-desc">Vergaderen, mailen en presenteren in zelfverzekerd Nederlands.</span><span class="aud-level">B1 – C2</span></a>
-      <a class="aud-card" href="nederlands-voor-beginners.html"><span class="aud-title">Beginners</span><span class="aud-desc">Begin vanaf nul, met een duidelijk plan, stap voor stap.</span><span class="aud-level">A1 – A2</span></a>
+      <a class="aud-card" href="inburgering-nt2.html"><span class="aud-title">Inburgering &amp; NT2</span><span class="aud-level">A2 – B2</span></a>
+      <a class="aud-card" href="wonen-en-werken-in-nederland.html"><span class="aud-title">Wonen &amp; werken in Nederland</span><span class="aud-level">A1 – B1</span></a>
+      <a class="aud-card" href="nederlands-voor-je-werk.html"><span class="aud-title">Nederlands voor je werk</span><span class="aud-level">B1 – C2</span></a>
+      <a class="aud-card" href="nederlands-voor-beginners.html"><span class="aud-title">Beginners</span><span class="aud-level">A1 – A2</span></a>
     </div>
+    <ul class="aud-facts"><li>Live via Google Meet</li><li>Lessen van 60 minuten</li><li>Privé of in een groep tot 6</li><li>A1–C2, NT2 &amp; inburgering</li><li>Uitleg in NL, EN, ES of PT</li></ul>
     <div class="hero-cta"><button class="booking-gcal-btn td-pill" type="button" onclick="bookTrial()">Boek een proefles van €12</button><div class="hero-cta-meta">30 minuten · online · persoonlijk leerplan</div></div>
   </div>
 
-  <!-- ── HOW IT WORKS ── -->
-  <div class="home-section" style="padding-top:3rem;padding-bottom:4rem;">
-    <div class="home-section-label">Hoe het werkt</div>
-    <h2 class="home-section-title">Hoe ik online Nederlands lesgeef</h2>
-    <div class="home-services-grid">
-      <div class="hs-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-        <div class="hs-title">Live via Google Meet</div>
-        <div class="hs-desc">Echte gesprekken met mij, elke les een volle 60 minuten. Geen opgenomen video's.</div>
-      </div>
-<div class="gflip-back">
-        <div class="hs-title">Live via Google Meet</div>
-        <div class="hs-desc">Echte gesprekken met mij, elke les een volle 60 minuten. Geen opgenomen video's.</div>
-      </div>
-</div>
-</div>
-      <div class="hs-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-        <div class="hs-title">Privé of in een groep</div>
-        <div class="hs-desc">Privélessen, of een groep van maximaal 6. Ideaal voor bedrijven die hun team willen trainen.</div>
-      </div>
-<div class="gflip-back">
-        <div class="hs-title">Privé of in een groep</div>
-        <div class="hs-desc">Privélessen, of een groep van maximaal 6. Ideaal voor bedrijven die hun team willen trainen.</div>
-      </div>
-</div>
-</div>
-      <div class="hs-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-        <div class="hs-title">Alle niveaus en examens</div>
-        <div class="hs-desc">Van beginner tot C2, inclusief voorbereiding op het NT2- en inburgeringsexamen.</div>
-      </div>
-<div class="gflip-back">
-        <div class="hs-title">Alle niveaus en examens</div>
-        <div class="hs-desc">Van beginner tot C2, inclusief voorbereiding op het NT2- en inburgeringsexamen.</div>
-      </div>
-</div>
-</div>
-      <div class="hs-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-        <div class="hs-title">Spreken vanaf dag één</div>
-        <div class="hs-desc">Elke les draait om praten, zodat je snel zelfvertrouwen opbouwt.</div>
-      </div>
-<div class="gflip-back">
-        <div class="hs-title">Spreken vanaf dag één</div>
-        <div class="hs-desc">Elke les draait om praten, zodat je snel zelfvertrouwen opbouwt.</div>
-      </div>
-</div>
-</div>
-      <div class="hs-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-        <div class="hs-title">Op maat gemaakt</div>
-        <div class="hs-desc">Een proefles van 30 minuten (€12) bepaalt je doelen, tempo en materiaal.</div>
-      </div>
-<div class="gflip-back">
-        <div class="hs-title">Op maat gemaakt</div>
-        <div class="hs-desc">Een proefles van 30 minuten (€12) bepaalt je doelen, tempo en materiaal.</div>
-      </div>
-</div>
-</div>
-      <div class="hs-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-        <div class="hs-title">Een docent die je begrijpt</div>
-        <div class="hs-desc">Ik spreek Nederlands, Engels, Spaans en Portugees, dus ik kan uitleggen in een taal die je kent.</div>
-      </div>
-<div class="gflip-back">
-        <div class="hs-title">Een docent die je begrijpt</div>
-        <div class="hs-desc">Ik spreek Nederlands, Engels, Spaans en Portugees, dus ik kan uitleggen in een taal die je kent.</div>
-      </div>
-</div>
-</div>
-    </div>
-  </div>
+  
   <!-- ── PACKAGE DEALS ── -->
   <div class="home-section" style="padding-top:1.5rem;">
     <div class="home-section-label">Tarieven</div>
