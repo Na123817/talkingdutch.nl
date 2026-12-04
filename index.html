@@ -1710,7 +1710,7 @@
     padding: 1.15rem 1.3rem; color: var(--text);
   }
   #faq .faq-q::before {
-    content: counter(faq, decimal-leading-zero);
+    content: counter(faq);
     font-family: 'Orbitron', sans-serif; font-size: 0.78rem; font-weight: 700;
     color: var(--accent); letter-spacing: 0.08em; flex-shrink: 0; min-width: 1.6rem;
   }
@@ -1779,6 +1779,7 @@
     color: transparent; -webkit-text-stroke: 1px rgba(232,119,34,0.75);
   }
   #faq .faq-item.open .faq-q::before { color: var(--accent); -webkit-text-stroke: 0; }
+  #faq .faq-item:nth-child(-n+9) .faq-q::before { font-size: 1.2rem; }
   #faq .faq-a { padding-left: calc(1.1rem + 2.7rem + 1rem); }
   @media (max-width: 900px) {
     #faq .content { grid-template-columns: 1fr; }
@@ -1786,6 +1787,7 @@
   }
   @media (max-width: 640px) {
     #faq .faq-q::before { font-size: 1.25rem; min-width: 2.1rem; }
+    #faq .faq-item:nth-child(-n+9) .faq-q::before { font-size: 1rem; }
     #faq .faq-a { padding-left: 1rem; }
   }
 
@@ -5927,17 +5929,17 @@
         <p class="booking-freeline">Voordat je je eerste pakket bij Talking Dutch boekt, beginnen we met een proefles van 30 minuten voor €12. We bespreken je doelen, bepalen je niveau en spreken een tempo af. Op basis daarvan maak ik een persoonlijk plan. Boeken gaat in drie stappen:</p>
         <div class="booking-steps">
           <div class="booking-step">
-            <div class="booking-step-num">01</div>
+            <div class="booking-step-num">1</div>
             <div class="booking-step-title">Kies een tijd</div>
             <div class="booking-step-desc">Kies een vrij moment op mijn <a href="https://calendar.app.google/hLvrLxGvtNZg5TCt6" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">boekingspagina</a>. Je krijgt meteen een bevestiging met je Google Meet-link.</div>
           </div>
           <div class="booking-step">
-            <div class="booking-step-num">02</div>
+            <div class="booking-step-num">2</div>
             <div class="booking-step-title">Betaal €12</div>
             <div class="booking-step-desc">Betaal via <a href="https://paypal.me/jonathanvanhassel34/12EUR" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">PayPal</a> of per bankoverschrijving. Na je boeking mail ik je mijn bankgegevens.</div>
           </div>
           <div class="booking-step">
-            <div class="booking-step-num">03</div>
+            <div class="booking-step-num">3</div>
             <div class="booking-step-title">Volg de les</div>
             <div class="booking-step-desc">Open de Google Meet-link op het geboekte tijdstip. Meteen een pakket? Gebruik het winkelwagentje of het contactformulier.</div>
           </div>
