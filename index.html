@@ -1497,14 +1497,13 @@
   html body .page figure.page-photo > picture { display: block; position: absolute; inset: 0; overflow: hidden; }
   @keyframes tdInHome    { 0% { scale: 1.25; } 50% { scale: 1; } 100% { scale: 1.1; } }
   @keyframes tdInAbout   { from { opacity: 0; translate: 0 6%; scale: 1.12; } to { opacity: 1; translate: 0 0; scale: 1; } }
-  @keyframes tdInCourse  { 0%, 55% { scale: 1; } 100% { scale: 1.1; } }
+  @keyframes tdInCourse  { 0% { scale: 1.12; translate: 0 0; } 14% { translate: -3% -3%; } 30% { translate: 2.5% 2.5%; } 46% { translate: -1.8% -1.8%; } 62% { translate: 1.1% 1.1%; } 78% { translate: -0.5% -0.5%; } 100% { scale: 1.12; translate: 0 0; } }
   @keyframes tdInPack    { from { scale: 1.14; translate: 6% 0; } to { scale: 1.14; translate: 0 0; } }
   @keyframes tdInSyl     { from { scale: 1.14; translate: -6% 0; } to { scale: 1.14; translate: 0 0; } }
   @keyframes tdInFaq     { 0% { scale: 1.12; translate: 0 0; } 15% { translate: 0 -4%; } 32% { translate: 0 3%; } 50% { translate: 0 -2%; } 68% { translate: 0 1.2%; } 84% { translate: 0 -0.5%; } 100% { scale: 1.12; translate: 0 0; } }
   @keyframes tdInBlog    { from { rotate: -4deg; scale: 1.3; filter: blur(8px); } to { rotate: 0deg; scale: 1; filter: blur(0); } }
   @keyframes tdInContact { from { filter: brightness(0); } to { filter: brightness(1); } }
   html body .page figure.page-photo > picture.td-enter { animation: 2.2s cubic-bezier(.2,.7,.2,1) both; }
-  html body #courseware figure.page-photo > picture.td-ripple { filter: url(#tdRipple); }
   html body #home        figure.page-photo > picture.td-enter { animation-name: tdInHome; }
   html body #about       figure.page-photo > picture.td-enter { animation-name: tdInAbout; }
   html body #courseware  figure.page-photo > picture.td-enter { animation-name: tdInCourse; }
@@ -6802,20 +6801,12 @@ $('tdAuthForm').addEventListener('submit', async (ev) => {
 });
 $('tdAuthLogout').addEventListener('click', async () => { if (await ready()) fb.signOut(auth); });
 </script>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tdRipple" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.018" numOctaves="2" seed="3" result="n"><animate id="tdRippleWave" attributeName="baseFrequency" dur="1.3s" values="0.004 0.018;0.006 0.03;0.004 0.018" begin="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"><animate id="tdRippleAmp" attributeName="scale" dur="1.3s" values="0;60;35;45;0" begin="indefinite" fill="freeze"/></feDisplacementMap></filter></svg>
 <script>
 /* Page entrance effects: replay the background animation each time a page opens */
 (function () {
   function play(id) {
     var p = document.querySelector('#' + id + ' figure.page-photo > picture'); if (!p) return;
     p.classList.remove('td-enter'); void p.offsetWidth; p.classList.add('td-enter');
-    if (id === 'courseware') {
-      var a = document.getElementById('tdRippleAmp'), w = document.getElementById('tdRippleWave');
-      if (a && a.beginElement && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        p.classList.add('td-ripple'); a.beginElement(); w.beginElement();
-        clearTimeout(p._rt); p._rt = setTimeout(function () { p.classList.remove('td-ripple'); }, 1350);
-      }
-    }
   }
   var orig = window.show;
   if (typeof orig === 'function') window.show = function (id) { var r = orig.apply(this, arguments); try { play(id); } catch (e) {} return r; };
