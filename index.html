@@ -906,26 +906,26 @@
     background: rgba(10,7,5,0.78) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   }
   /* ── PACKAGE CARDS: refined glass design, charcoal backs ── */
-  html body #home.page.page .pricing-grid { gap: 1.6rem; }
-  html body #home.page.page .price-card::before { display: none; }
-  html body #home.page.page .price-card .gflip-front.gflip-front {
+  html body :is(#home, #services).page.page .pricing-grid { gap: 1.6rem; }
+  html body :is(#home, #services).page.page .price-card::before { display: none; }
+  html body :is(#home, #services).page.page .price-card .gflip-front.gflip-front {
     background: linear-gradient(180deg, rgba(140,70,20,0.5), rgba(60,28,8,0.5)) !important;
     border: 1px solid rgba(240,220,184,0.16) !important; border-top: 2px solid var(--accent) !important;
     border-radius: 14px; padding: 2.2rem 1.6rem 2rem;
     -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important;
   }
-  html body #home.page.page .price-card .gflip-back.gflip-back {
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back {
     background: rgba(10,7,5,0.78) !important; border: 1px solid rgba(240,220,184,0.16) !important; border-top: 2px solid var(--accent) !important;
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 14px;
   }
-  html body #home.page.page .price-card.featured .gflip-front.gflip-front { border-color: rgba(232,119,34,0.7) !important; box-shadow: 0 0 34px rgba(232,119,34,0.22); }
-  html body #home.page.page .price-card .price-days { font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
-  html body #home.page.page .price-card .price-trial { color: rgba(240,220,184,0.65); }
-  html body #home.page.page .price-card .price-amount { color: #F0DCB8; text-shadow: 0 0 24px rgba(232,119,34,0.4); }
-  html body #home.page.page .price-card .price-per { color: rgba(240,220,184,0.65); }
-  html body #home.page.page .price-card .price-tier { color: #F0DCB8; letter-spacing: 0.18em; }
-  html body #home.page.page .price-card .price-note { color: rgba(240,220,184,0.7); }
-  html body #home.page.page .price-card .price-features li { color: rgba(240,220,184,0.88); }
+  html body :is(#home, #services).page.page .price-card.featured .gflip-front.gflip-front { border-color: rgba(232,119,34,0.7) !important; box-shadow: 0 0 34px rgba(232,119,34,0.22); }
+  html body :is(#home, #services).page.page .price-card .price-days { font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+  html body :is(#home, #services).page.page .price-card .price-trial { color: rgba(240,220,184,0.65); }
+  html body :is(#home, #services).page.page .price-card .price-amount { color: #F0DCB8; text-shadow: 0 0 24px rgba(232,119,34,0.4); }
+  html body :is(#home, #services).page.page .price-card .price-per { color: rgba(240,220,184,0.65); }
+  html body :is(#home, #services).page.page .price-card .price-tier { color: #F0DCB8; letter-spacing: 0.18em; }
+  html body :is(#home, #services).page.page .price-card .price-note { color: rgba(240,220,184,0.7); }
+  html body :is(#home, #services).page.page .price-card .price-features li { color: rgba(240,220,184,0.88); }
   /* Page titles: same size, centered under the tab bar on every page */
   html body .page:not(#contact) .page-title { font-size: 2.4rem; justify-content: center !important; text-align: center !important; width: 100%; }
   html body .page:not(#contact) .page-hero-inner { justify-content: center; text-align: center; }
@@ -1203,9 +1203,9 @@
     html body #services.page.page .price-table.price-table td.pt-price { font-size: 1.2rem !important; }
   }
   /* Home packages: 4 columns on desktop, 2 on tablets */
-  html body #home.page.page .pricing-grid.home-pricing { grid-template-columns: repeat(4, 1fr); max-width: 1180px; }
-  @media (max-width: 1100px) { html body #home.page.page .pricing-grid.home-pricing { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
-  @media (max-width: 600px) { html body #home.page.page .pricing-grid.home-pricing { grid-template-columns: 1fr; } }
+  html body :is(#home, #services).page.page .pricing-grid.home-pricing { grid-template-columns: repeat(4, 1fr); max-width: 1180px; }
+  @media (max-width: 1100px) { html body :is(#home, #services).page.page .pricing-grid.home-pricing { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
+  @media (max-width: 600px) { html body :is(#home, #services).page.page .pricing-grid.home-pricing { grid-template-columns: 1fr; } }
   /* Syllabus: step intro, module ranges, 5 tabs */
   html body #syllabus .toc-tabs { flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
   html body #syllabus .toc-step-intro { text-align: center; margin: 0.4rem auto 1.6rem; max-width: 640px; }
@@ -1235,27 +1235,27 @@
   html body #home .hero-sub > span, html body .page .page-sub > span { display: inline !important; }
   /* Home packages: wider grid, square cards; front = essentials, back = details */
   html body #home.page.page .home-section:has(> .pricing-grid.home-pricing) { max-width: 1240px !important; }
-  html body #home.page.page .pricing-grid.home-pricing { max-width: 1240px !important; gap: 1.1rem !important; }
-  html body #home.page.page .price-card .gflip-front.gflip-front { aspect-ratio: 1 / 1; display: flex !important; flex-direction: column; justify-content: center; padding: 1.3rem 1.2rem !important; }
-  html body #home.page.page .price-card .gflip-front.gflip-front :is(.price-note, .price-features) { display: none !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back { display: flex !important; flex-direction: column; justify-content: center; padding: 1.3rem 1.2rem !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back :is(.price-trial, .price-amount, .price-per, .price-tier) { display: none !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back .price-note { margin: 0.5rem 0 0.6rem !important; }
-  html body #home.page.page .price-card .gflip-front.gflip-front { justify-content: space-between; }
-  html body #home.page.page .price-card .gflip-front.gflip-front .price-tier { display: none !important; }
-  html body #home.page.page .price-card .gflip-front.gflip-front :is(.price-days, .price-trial, .price-amount, .price-per) { margin-top: 0 !important; margin-bottom: 0 !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back { justify-content: space-between; }
-  html body #home.page.page .price-card .gflip-back.gflip-back .price-note { font-size: 0.84rem !important; line-height: 1.45 !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back .price-features { margin: 0 !important; padding-top: 0.5rem !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back .price-features li { font-size: 0.84rem !important; line-height: 1.4 !important; padding: 0.22rem 0 0.22rem 1.4rem !important; margin: 0 !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back .btn-purchase { margin: 0.4rem 0 0 !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back { inset: 0 !important; height: auto !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back .price-days { display: none !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back { padding: 0.9rem 1rem !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back .price-note { margin: 0.45rem 0 0.35rem !important; line-height: 1.35 !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back .price-features { padding-top: 0.3rem !important; }
-  html body #home.page.page .price-card .gflip-back.gflip-back .price-features li { padding-top: 0.12rem !important; padding-bottom: 0.12rem !important; line-height: 1.32 !important; }
-  @media (max-width: 600px) { html body #home.page.page .price-card .gflip-front.gflip-front { aspect-ratio: auto; min-height: 300px; } }
+  html body :is(#home, #services).page.page .pricing-grid.home-pricing { max-width: 1240px !important; gap: 1.1rem !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-front.gflip-front { aspect-ratio: 1 / 1; display: flex !important; flex-direction: column; justify-content: center; padding: 1.3rem 1.2rem !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-front.gflip-front :is(.price-note, .price-features) { display: none !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back { display: flex !important; flex-direction: column; justify-content: center; padding: 1.3rem 1.2rem !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back :is(.price-trial, .price-amount, .price-per, .price-tier) { display: none !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back .price-note { margin: 0.5rem 0 0.6rem !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-front.gflip-front { justify-content: space-between; }
+  html body :is(#home, #services).page.page .price-card .gflip-front.gflip-front .price-tier { display: none !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-front.gflip-front :is(.price-days, .price-trial, .price-amount, .price-per) { margin-top: 0 !important; margin-bottom: 0 !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back { justify-content: space-between; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back .price-note { font-size: 0.84rem !important; line-height: 1.45 !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back .price-features { margin: 0 !important; padding-top: 0.5rem !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back .price-features li { font-size: 0.84rem !important; line-height: 1.4 !important; padding: 0.22rem 0 0.22rem 1.4rem !important; margin: 0 !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back .btn-purchase { margin: 0.4rem 0 0 !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back { inset: 0 !important; height: auto !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back .price-days { display: none !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back { padding: 0.9rem 1rem !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back .price-note { margin: 0.45rem 0 0.35rem !important; line-height: 1.35 !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back .price-features { padding-top: 0.3rem !important; }
+  html body :is(#home, #services).page.page .price-card .gflip-back.gflip-back .price-features li { padding-top: 0.12rem !important; padding-bottom: 0.12rem !important; line-height: 1.32 !important; }
+  @media (max-width: 600px) { html body :is(#home, #services).page.page .price-card .gflip-front.gflip-front { aspect-ratio: auto; min-height: 300px; } }
   /* Purchase buttons light up orange on hover */
   html body .price-card .btn-purchase { transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important; }
   html body .price-card .btn-purchase:hover, html body .price-card .btn-purchase:focus-visible,
@@ -1515,6 +1515,14 @@
   html body #contact     figure.page-photo > picture.td-enter { animation-name: tdInContact; animation-duration: 3s; animation-timing-function: ease-in-out; }
   @media (prefers-reduced-motion: reduce) { html body .page figure.page-photo > picture.td-enter { animation: none !important; } }
   html body a.aud-card { text-decoration: none; color: inherit; display: flex; }
+  /* Page reorganisation */
+  html body #contact.page .contact-page > .booking-section { order: 1; }
+  html body #contact.page .contact-page > .contact-hero { order: 2 !important; }
+  html body #contact .qbf-submit-wrap { order: 3 !important; }
+  html body #contact.page .contact-page > .payment-methods { order: 4; margin-top: 3rem; }
+  html body #services.page.page .services-grid { grid-template-columns: repeat(3, 1fr) !important; max-width: 980px !important; }
+  @media (max-width: 760px) { html body #services.page.page .services-grid { grid-template-columns: 1fr !important; } }
+  html body #courseware.page .cw-end { margin-top: -2rem; }
   html body .footer-cta-text { margin: 0 0 0.6rem; font-size: 0.92rem; line-height: 1.55; color: rgba(240,220,184,0.75); }
   html body .footer-col-group a.footer-cta-btn { display: inline-flex; align-self: flex-start; padding: 0.7rem 1.3rem; border-radius: 999px; border: 1.5px solid rgba(240,120,30,0.9); background: rgba(240,120,30,0.16); color: #ffd9b0; font-weight: 600; transition: background .25s, transform .25s; }
   html body .footer-col-group a.footer-cta-btn:hover { background: rgba(240,120,30,0.32); color: #F0DCB8; transform: translateY(-2px); }
@@ -3499,6 +3507,226 @@
       Begin met één les of boek meteen een volledige stap naar het volgende niveau. Hoe meer uren je boekt, hoe minder je per uur betaalt. Elke les duurt een volle 60 minuten, live via Google Meet, van maandag tot en met zaterdag, op tijden die jou uitkomen (tijd Amsterdam).
     </p>
 
+    <div style="text-align:center;margin-top:2rem;"><button class="booking-gcal-btn td-pill" type="button" onclick="show(\'services\')">Bekijk alle pakketten</button></div>
+
+  </div>
+
+</div>
+
+<!-- ══════════ COURSEWARE ══════════ -->
+<div class="page" id="courseware">
+  <div class="content">
+    <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="courseware-bg-bikepath-v2-m.webp"><img src="courseware-bg-bikepath-v2.webp" alt="Ouder en kind mountainbiken door de Nederlandse duinen" loading="lazy" decoding="async"></picture></figure>
+    <div class="page-head"><div class="page-title" id="coursewareTitle"></div>
+    <p class="page-sub">Cursus Nederlands? Alle courseware inbegrepen, van A1 tot C2</p></div>
+    
+    <div class="home-section-label cw-kicker">Wat je krijgt</div>
+    <h2 class="home-section-title sec-title">Alles wat je nodig hebt</h2>
+    <p>Bij elke les horen de juiste leermiddelen: werkboeken, grammaticavideo's, oefeningen, presentaties en oefenexamens, plus een persoonlijke voortgangstracker. Alles is digitaal en up-to-date.</p>
+
+    
+  </div>
+  <div class="content cw-end">
+<div class="courseware-grid">
+      <div class="cw-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
+        <div class="cw-title">Werkboeken</div>
+        <div class="cw-desc">Een werkboek voor elk niveau, van A1 tot C2, met oefeningen, woordenlijsten en grammatica.</div>
+        <span class="cw-badge">Alle niveaus</span>
+      </div>
+<div class="gflip-back">
+        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
+        <div class="cw-title">Werkboeken</div>
+        <div class="cw-desc">Een werkboek voor elk niveau, van A1 tot C2, met oefeningen, woordenlijsten en grammatica.</div>
+        <span class="cw-badge">Alle niveaus</span>
+      </div>
+</div>
+</div>
+      <div class="cw-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg></div>
+        <div class="cw-title">Videobellen</div>
+        <div class="cw-desc">Alle lessen zijn live videogesprekken via Google Meet. Doe mee vanaf je laptop, tablet of telefoon.</div>
+        <span class="cw-badge">Live</span>
+      </div>
+<div class="gflip-back">
+        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg></div>
+        <div class="cw-title">Videobellen</div>
+        <div class="cw-desc">Alle lessen zijn live videogesprekken via Google Meet. Doe mee vanaf je laptop, tablet of telefoon.</div>
+        <span class="cw-badge">Live</span>
+      </div>
+</div>
+</div>
+      <div class="cw-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
+        <div class="cw-title">PowerPoints</div>
+        <div class="cw-desc">De presentaties van elke les deel ik achteraf, zodat je kunt herhalen wat we hebben behandeld.</div>
+        <span class="cw-badge">Na de les</span>
+      </div>
+<div class="gflip-back">
+        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
+        <div class="cw-title">PowerPoints</div>
+        <div class="cw-desc">De presentaties van elke les deel ik achteraf, zodat je kunt herhalen wat we hebben behandeld.</div>
+        <span class="cw-badge">Na de les</span>
+      </div>
+</div>
+</div>
+      <div class="cw-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v11l3.5 6H5.5L9 14V3z"></path><line x1="6" y1="3" x2="18" y2="3"></line></svg></div>
+        <div class="cw-title">Oefenexamens</div>
+        <div class="cw-desc">Officiële oefenexamens voor NT2 en inburgering, met echte examentijden en feedback van mij.</div>
+        <span class="cw-badge">Examenvoorbereiding</span>
+      </div>
+<div class="gflip-back">
+        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v11l3.5 6H5.5L9 14V3z"></path><line x1="6" y1="3" x2="18" y2="3"></line></svg></div>
+        <div class="cw-title">Oefenexamens</div>
+        <div class="cw-desc">Officiële oefenexamens voor NT2 en inburgering, met echte examentijden en feedback van mij.</div>
+        <span class="cw-badge">Examenvoorbereiding</span>
+      </div>
+</div>
+</div>
+      <div class="cw-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></div>
+        <div class="cw-title">Audiomateriaal</div>
+        <div class="cw-desc">Luisteroefeningen en uitspraakoefeningen met moedertaalsprekers, zodat je oor went aan echt Nederlands.</div>
+        <span class="cw-badge">Luisteren</span>
+      </div>
+<div class="gflip-back">
+        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></div>
+        <div class="cw-title">Audiomateriaal</div>
+        <div class="cw-desc">Luisteroefeningen en uitspraakoefeningen met moedertaalsprekers, zodat je oor went aan echt Nederlands.</div>
+        <span class="cw-badge">Luisteren</span>
+      </div>
+</div>
+</div>
+      <div class="cw-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
+        <div class="cw-title">Cultuur &amp; samenleving</div>
+        <div class="cw-desc">Nederlandse gewoonten, tradities en de kennis van de Nederlandse maatschappij die je nodig hebt voor het KNM-examen.</div>
+        <span class="cw-badge">Cultureel</span>
+      </div>
+<div class="gflip-back">
+        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
+        <div class="cw-title">Cultuur &amp; samenleving</div>
+        <div class="cw-desc">Nederlandse gewoonten, tradities en de kennis van de Nederlandse maatschappij die je nodig hebt voor het KNM-examen.</div>
+        <span class="cw-badge">Cultureel</span>
+      </div>
+</div>
+</div>
+    </div>
+</div>
+</div>
+
+<!-- ══════════ SERVICES ══════════ -->
+<div class="page" id="services">
+  <!-- PACKAGES SECTION -->
+  <div class="services-wrap">
+    <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="packages-bg-cheeseboard-v2-m.webp"><img src="packages-bg-cheeseboard-v2.webp" alt="Hollandse kazen op een houten plank bij het raam van een boerderij" loading="lazy" decoding="async"></picture></figure>
+    <div class="page-head"><div class="page-title" id="servicesTitle"></div>
+    <p class="page-sub">Cursussen voor inburgering, studeren of reizen, gem. €20 p/uur</p></div>
+    
+    <div class="services-layout">
+      <div class="services-left">
+        <div class="services-label">Diensten</div>
+        <h2 class="home-section-title sec-title">Spreek Nederlands met vertrouwen</h2>
+        <p class="services-intro">Elk pakket heeft één doel: dat je met vertrouwen Nederlands spreekt. Of je nu een examen voorbereidt, je in Nederland vestigt of gewoon wilt praten met de mensen om je heen.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Card 1: Exams -->
+        <div class="flip-card exam">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="fc-title">Examens</div>
+              <div class="fc-sub">NT2 en KNM</div>
+              <span class="fc-hint">Tik of beweeg voor meer ›</span>
+            </div>
+            <div class="flip-card-back">
+              <div class="fc-back-title">Examenvoorbereiding</div>
+              <ul class="fc-back-list">
+                <li>NT2 (Nederlands als tweede taal)</li>
+                <li>KNM (Kennis van de Nederlandse Maatschappij)</li>
+                <li>Oefenexamens met feedback</li>
+                <li>Volledige inburgeringsvoorbereiding</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: E-books (featured) -->
+        
+
+        <!-- Card 3: Move, study or visit -->
+        <div class="flip-card orange">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="fc-title">Verhuizen, studeren of bezoeken</div>
+              <div class="fc-sub">Nederlands voor:</div>
+              <ul style="list-style:disc;padding-left:1.1rem;margin-top:0.5rem;font-size:0.82rem;color:rgba(240,220,184,0.9);line-height:1.85">
+                <li>Inburgering</li>
+                <li>Studie</li>
+                <li>Reizen</li>
+              </ul>
+            </div>
+            <div class="flip-card-back">
+              <div class="fc-back-title">Voor wie?</div>
+              <ul class="fc-back-list">
+                <li>Nieuwkomers die zich in Nederland vestigen</li>
+                <li>Studenten die naar een Nederlandse universiteit gaan</li>
+                <li>Bezoekers die praktisch Nederlands willen</li>
+                <li>Bedrijven en teams (groepen tot 6)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Grammar -->
+        <div class="flip-card blue">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="fc-title">Grammatica</div>
+              <ul style="list-style:disc;padding-left:1.1rem;margin-top:0.5rem;font-size:0.82rem;color:rgba(240,220,184,0.9);line-height:1.85">
+                <li>Spelling</li>
+                <li>Werkwoordstijden</li>
+                <li>Woordenschat</li>
+                <li>Uitspraak</li>
+              </ul>
+            </div>
+            <div class="flip-card-back">
+              <div class="fc-back-title">Wat je leert</div>
+              <ul class="fc-back-list">
+                <li>Spellingregels &amp; uitzonderingen</li>
+                <li>Alle werkwoordstijden</li>
+                <li>Een grotere actieve woordenschat</li>
+                <li>Een duidelijke, natuurlijke uitspraak</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /services-grid -->
+    </div><!-- /services-layout -->
+  </div>
+
+  <!-- ── PRICING OVERVIEW ── -->
+  <div class="pricing-wrap">
+    <h2 class="pt-heading">Kies je <span class="accent">Pakket</span></h2>
+    <p style="font-family:'Barlow',sans-serif;font-size:0.95rem;color:var(--muted);line-height:1.8;max-width:820px;margin:1.4rem auto 0;text-align:center;">
+      Elke les duurt 60 minuten. Hoe meer uren je boekt, hoe lager de prijs per uur. Een niveau omhoog kost 100 tot 300 uur, afhankelijk van waar je begint. De syllabus laat elke stap zien.
+    </p>
+
     <div class="pricing-grid home-pricing">
 
       <div class="price-card">
@@ -3768,279 +3996,6 @@
 
     </div>
 
-  </div>
-
-</div>
-
-<!-- ══════════ COURSEWARE ══════════ -->
-<div class="page" id="courseware">
-  <div class="content">
-    <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="courseware-bg-bikepath-v2-m.webp"><img src="courseware-bg-bikepath-v2.webp" alt="Ouder en kind mountainbiken door de Nederlandse duinen" loading="lazy" decoding="async"></picture></figure>
-    <div class="page-head"><div class="page-title" id="coursewareTitle"></div>
-    <p class="page-sub">Cursus Nederlands? Alle courseware inbegrepen, proefles € 12</p></div>
-    
-    <div class="home-section-label cw-kicker">Wat je krijgt</div>
-    <h2 class="home-section-title sec-title">Alles wat je nodig hebt</h2>
-    <p>Bij elke les horen de juiste leermiddelen: werkboeken, grammaticavideo's, oefeningen, presentaties en oefenexamens, plus een persoonlijke voortgangstracker. Alles is digitaal en up-to-date.</p>
-
-    
-  </div>
-  <!-- ── BOOKING SECTION ── -->
-  <div class="booking-section">
-    <div class="booking-inner">
-      <div class="home-section-label">Aan de slag</div>
-      <h2 class="home-section-title">Begin met een proefles van 30 minuten</h2>
-      <div style="text-align:center;margin:1.4rem 0 0.6rem;">
-        <button class="btn-ghost-accent" type="button" style="padding:0.9rem 2rem; font-family:'Orbitron',sans-serif; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700;" onclick="bookTrial()">Kies een tijd voor je proefles van €12</button>
-      </div>
-      <div class="booking-cal-wrap">
-        <div class="booking-cal-header">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          <span>Boeken via Google Calendar</span>
-        </div>
-        <p class="booking-freeline">Voordat je je eerste pakket bij Talking Dutch boekt, beginnen we met een proefles van 30 minuten voor €12. We bespreken je doelen, bepalen je niveau en spreken een tempo af. Op basis daarvan maak ik een persoonlijk plan. Boeken gaat in drie stappen:</p>
-        <div class="booking-steps">
-          <div class="booking-step">
-            <div class="booking-step-num">01</div>
-            <div class="booking-step-title">Kies een tijd</div>
-            <div class="booking-step-desc">Kies een vrij moment op mijn <a href="https://calendar.app.google/hLvrLxGvtNZg5TCt6" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">boekingspagina</a>. Je krijgt meteen een bevestiging met je Google Meet-link.</div>
-          </div>
-          <div class="booking-step">
-            <div class="booking-step-num">02</div>
-            <div class="booking-step-title">Betaal €12</div>
-            <div class="booking-step-desc">Betaal via <a href="https://paypal.me/jonathanvanhassel34/12EUR" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">PayPal</a> of per bankoverschrijving. Na je boeking mail ik je mijn bankgegevens.</div>
-          </div>
-          <div class="booking-step">
-            <div class="booking-step-num">03</div>
-            <div class="booking-step-title">Volg de les</div>
-            <div class="booking-step-desc">Open de Google Meet-link op het geboekte tijdstip. Meteen een pakket? Gebruik het winkelwagentje of het contactformulier.</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-<div class="content cw-end">
-<div class="courseware-grid">
-      <div class="cw-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
-        <div class="cw-title">Werkboeken</div>
-        <div class="cw-desc">Een werkboek voor elk niveau, van A1 tot C2, met oefeningen, woordenlijsten en grammatica.</div>
-        <span class="cw-badge">Alle niveaus</span>
-      </div>
-<div class="gflip-back">
-        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
-        <div class="cw-title">Werkboeken</div>
-        <div class="cw-desc">Een werkboek voor elk niveau, van A1 tot C2, met oefeningen, woordenlijsten en grammatica.</div>
-        <span class="cw-badge">Alle niveaus</span>
-      </div>
-</div>
-</div>
-      <div class="cw-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg></div>
-        <div class="cw-title">Videobellen</div>
-        <div class="cw-desc">Alle lessen zijn live videogesprekken via Google Meet. Doe mee vanaf je laptop, tablet of telefoon.</div>
-        <span class="cw-badge">Live</span>
-      </div>
-<div class="gflip-back">
-        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg></div>
-        <div class="cw-title">Videobellen</div>
-        <div class="cw-desc">Alle lessen zijn live videogesprekken via Google Meet. Doe mee vanaf je laptop, tablet of telefoon.</div>
-        <span class="cw-badge">Live</span>
-      </div>
-</div>
-</div>
-      <div class="cw-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
-        <div class="cw-title">PowerPoints</div>
-        <div class="cw-desc">De presentaties van elke les deel ik achteraf, zodat je kunt herhalen wat we hebben behandeld.</div>
-        <span class="cw-badge">Na de les</span>
-      </div>
-<div class="gflip-back">
-        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
-        <div class="cw-title">PowerPoints</div>
-        <div class="cw-desc">De presentaties van elke les deel ik achteraf, zodat je kunt herhalen wat we hebben behandeld.</div>
-        <span class="cw-badge">Na de les</span>
-      </div>
-</div>
-</div>
-      <div class="cw-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v11l3.5 6H5.5L9 14V3z"></path><line x1="6" y1="3" x2="18" y2="3"></line></svg></div>
-        <div class="cw-title">Oefenexamens</div>
-        <div class="cw-desc">Officiële oefenexamens voor NT2 en inburgering, met echte examentijden en feedback van mij.</div>
-        <span class="cw-badge">Examenvoorbereiding</span>
-      </div>
-<div class="gflip-back">
-        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v11l3.5 6H5.5L9 14V3z"></path><line x1="6" y1="3" x2="18" y2="3"></line></svg></div>
-        <div class="cw-title">Oefenexamens</div>
-        <div class="cw-desc">Officiële oefenexamens voor NT2 en inburgering, met echte examentijden en feedback van mij.</div>
-        <span class="cw-badge">Examenvoorbereiding</span>
-      </div>
-</div>
-</div>
-      <div class="cw-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></div>
-        <div class="cw-title">Audiomateriaal</div>
-        <div class="cw-desc">Luisteroefeningen en uitspraakoefeningen met moedertaalsprekers, zodat je oor went aan echt Nederlands.</div>
-        <span class="cw-badge">Luisteren</span>
-      </div>
-<div class="gflip-back">
-        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></div>
-        <div class="cw-title">Audiomateriaal</div>
-        <div class="cw-desc">Luisteroefeningen en uitspraakoefeningen met moedertaalsprekers, zodat je oor went aan echt Nederlands.</div>
-        <span class="cw-badge">Luisteren</span>
-      </div>
-</div>
-</div>
-      <div class="cw-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
-        <div class="cw-title">Cultuur &amp; samenleving</div>
-        <div class="cw-desc">Nederlandse gewoonten, tradities en de kennis van de Nederlandse maatschappij die je nodig hebt voor het KNM-examen.</div>
-        <span class="cw-badge">Cultureel</span>
-      </div>
-<div class="gflip-back">
-        <div class="cw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
-        <div class="cw-title">Cultuur &amp; samenleving</div>
-        <div class="cw-desc">Nederlandse gewoonten, tradities en de kennis van de Nederlandse maatschappij die je nodig hebt voor het KNM-examen.</div>
-        <span class="cw-badge">Cultureel</span>
-      </div>
-</div>
-</div>
-    </div>
-</div>
-</div>
-
-<!-- ══════════ SERVICES ══════════ -->
-<div class="page" id="services">
-  <!-- PACKAGES SECTION -->
-  <div class="services-wrap">
-    <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="packages-bg-cheeseboard-v2-m.webp"><img src="packages-bg-cheeseboard-v2.webp" alt="Hollandse kazen op een houten plank bij het raam van een boerderij" loading="lazy" decoding="async"></picture></figure>
-    <div class="page-head"><div class="page-title" id="servicesTitle"></div>
-    <p class="page-sub">Cursussen voor inburgering, studeren of reizen, gem. €20 p/uur</p></div>
-    
-    <div class="services-layout">
-      <div class="services-left">
-        <div class="services-label">Diensten</div>
-        <h2 class="home-section-title sec-title">Spreek Nederlands met vertrouwen</h2>
-        <p class="services-intro">Elk pakket heeft één doel: dat je met vertrouwen Nederlands spreekt. Of je nu een examen voorbereidt, je in Nederland vestigt of gewoon wilt praten met de mensen om je heen.</p>
-      </div>
-
-      <div class="services-grid">
-
-        <!-- Card 1: Exams -->
-        <div class="flip-card exam">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <div class="fc-title">Examens</div>
-              <div class="fc-sub">NT2 en KNM</div>
-              <span class="fc-hint">Tik of beweeg voor meer ›</span>
-            </div>
-            <div class="flip-card-back">
-              <div class="fc-back-title">Examenvoorbereiding</div>
-              <ul class="fc-back-list">
-                <li>NT2 (Nederlands als tweede taal)</li>
-                <li>KNM (Kennis van de Nederlandse Maatschappij)</li>
-                <li>Oefenexamens met feedback</li>
-                <li>Volledige inburgeringsvoorbereiding</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2: E-books (featured) -->
-        <div class="flip-card featured">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <div class="fc-title" style="font-size:0.8rem;">E-books &amp; materiaal</div>
-              <ul style="list-style:disc;padding-left:1.1rem;margin-top:0.6rem;font-size:0.82rem;color:rgba(240,220,184,0.9);line-height:1.85">
-                <li>Lesmateriaal speciaal voor deze lessen</li>
-                <li>Werkboeken en pdf's die het leren makkelijker maken</li>
-                <li>Hulp via WhatsApp tussen de lessen</li>
-              </ul>
-            </div>
-            <div class="flip-card-back">
-              <div class="fc-back-title">Wat je krijgt</div>
-              <ul class="fc-back-list">
-                <li>Werkboeken voor jouw niveau</li>
-                <li>Grammatica- &amp; woordenschatgidsen</li>
-                <li>Ondersteuning via WhatsApp &amp; e-mail</li>
-                <li>Regelmatige updates</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3: Move, study or visit -->
-        <div class="flip-card orange">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <div class="fc-title">Verhuizen, studeren of bezoeken</div>
-              <div class="fc-sub">Nederlands voor:</div>
-              <ul style="list-style:disc;padding-left:1.1rem;margin-top:0.5rem;font-size:0.82rem;color:rgba(240,220,184,0.9);line-height:1.85">
-                <li>Inburgering</li>
-                <li>Studie</li>
-                <li>Reizen</li>
-              </ul>
-            </div>
-            <div class="flip-card-back">
-              <div class="fc-back-title">Voor wie?</div>
-              <ul class="fc-back-list">
-                <li>Nieuwkomers die zich in Nederland vestigen</li>
-                <li>Studenten die naar een Nederlandse universiteit gaan</li>
-                <li>Bezoekers die praktisch Nederlands willen</li>
-                <li>Bedrijven en teams (groepen tot 6)</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4: Grammar -->
-        <div class="flip-card blue">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <div class="fc-title">Grammatica</div>
-              <ul style="list-style:disc;padding-left:1.1rem;margin-top:0.5rem;font-size:0.82rem;color:rgba(240,220,184,0.9);line-height:1.85">
-                <li>Spelling</li>
-                <li>Werkwoordstijden</li>
-                <li>Woordenschat</li>
-                <li>Uitspraak</li>
-              </ul>
-            </div>
-            <div class="flip-card-back">
-              <div class="fc-back-title">Wat je leert</div>
-              <ul class="fc-back-list">
-                <li>Spellingregels &amp; uitzonderingen</li>
-                <li>Alle werkwoordstijden</li>
-                <li>Een grotere actieve woordenschat</li>
-                <li>Een duidelijke, natuurlijke uitspraak</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /services-grid -->
-    </div><!-- /services-layout -->
-  </div>
-
-  <!-- ── PRICING OVERVIEW ── -->
-  <div class="pricing-wrap">
-    <h2 class="pt-heading">Kies je <span class="accent">Pakket</span></h2>
-    <p style="font-family:'Barlow',sans-serif;font-size:0.95rem;color:var(--muted);line-height:1.8;max-width:820px;margin:1.4rem auto 0;text-align:center;">
-      Elke les duurt 60 minuten. Hoe meer uren je boekt, hoe lager de prijs per uur. Een niveau omhoog kost 100 tot 300 uur, afhankelijk van waar je begint. De syllabus laat elke stap zien.
-    </p>
-
     <div class="price-table-wrap">
       <div class="price-table-title">Volledig overzicht</div>
       <table class="price-table">
@@ -4300,92 +4255,14 @@
     <div class="page-hero-inner">
       <div class="pt-label" style="display:none">Curriculum</div>
       <div class="page-title" id="syllabusTitle"></div>
-    <p class="page-sub">Hoe ik lesgeef en wat je leert per niveau, van A1 tot C2</p>
+    <p class="page-sub">Wat je leert per niveau, van A1 tot C2</p>
     </div>
   </div>
   <div class="page-content">
     
 
     <!-- Teaching approach -->
-    <div style="margin-bottom:3rem;">
-      <div class="syl-head"><div class="home-section-label">De aanpak</div><h2 class="home-section-title sec-title">Hoe Ik Lesgeef</h2></div>
-      <div class="about-approach-grid">
-        <div class="about-approach-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="15" stroke="#F0DCB8" stroke-width="2"></circle><path d="M12 18l4 4 8-8" stroke="#F0DCB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 10l2 2" stroke="#F0DCB8" stroke-width="1.5" stroke-linecap="round"></path></svg></div>
-          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Rond jouw doel</div>
-          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Examen, gesprekken, werk of inburgering: elke les werkt naar wat jij nodig hebt.</div>
-        </div>
-<div class="gflip-back">
-          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="15" stroke="#F0DCB8" stroke-width="2"></circle><path d="M12 18l4 4 8-8" stroke="#F0DCB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 10l2 2" stroke="#F0DCB8" stroke-width="1.5" stroke-linecap="round"></path></svg></div>
-          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Rond jouw doel</div>
-          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Examen, gesprekken, werk of inburgering: elke les werkt naar wat jij nodig hebt.</div>
-        </div>
-</div>
-</div>
-        <div class="about-approach-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="20" height="14" rx="3" stroke="#F0DCB8" stroke-width="2"></rect><rect x="12" y="8" width="20" height="14" rx="3" stroke="#F0DCB8" stroke-width="2"></rect><path d="M16 22v4M20 22v4M13 26h10" stroke="#F0DCB8" stroke-width="2" stroke-linecap="round"></path></svg></div>
-          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Eerst spreken</div>
-          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Je leert spreken door te spreken, niet door grammaticatabellen te lezen. Je praat Nederlands vanaf je allereerste les.</div>
-        </div>
-<div class="gflip-back">
-          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="20" height="14" rx="3" stroke="#F0DCB8" stroke-width="2"></rect><rect x="12" y="8" width="20" height="14" rx="3" stroke="#F0DCB8" stroke-width="2"></rect><path d="M16 22v4M20 22v4M13 26h10" stroke="#F0DCB8" stroke-width="2" stroke-linecap="round"></path></svg></div>
-          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Eerst spreken</div>
-          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Je leert spreken door te spreken, niet door grammaticatabellen te lezen. Je praat Nederlands vanaf je allereerste les.</div>
-        </div>
-</div>
-</div>
-        <div class="about-approach-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="5" height="24" rx="1" stroke="#F0DCB8" stroke-width="2"></rect><rect x="14" y="10" width="5" height="20" rx="1" stroke="#F0DCB8" stroke-width="2"></rect><rect x="22" y="4" width="5" height="26" rx="1" stroke="#F0DCB8" stroke-width="2"></rect></svg></div>
-          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Helder materiaal</div>
-          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Werkboeken, pdf's, audio en presentaties, allemaal inbegrepen en up-to-date voor jouw niveau.</div>
-        </div>
-<div class="gflip-back">
-          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="5" height="24" rx="1" stroke="#F0DCB8" stroke-width="2"></rect><rect x="14" y="10" width="5" height="20" rx="1" stroke="#F0DCB8" stroke-width="2"></rect><rect x="22" y="4" width="5" height="26" rx="1" stroke="#F0DCB8" stroke-width="2"></rect></svg></div>
-          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Helder materiaal</div>
-          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Werkboeken, pdf's, audio en presentaties, allemaal inbegrepen en up-to-date voor jouw niveau.</div>
-        </div>
-</div>
-</div>
-        <div class="about-approach-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 10a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H20l-6 6v-6H10a4 4 0 0 1-4-4V10z" stroke="#F0DCB8" stroke-width="2" stroke-linejoin="round"></path><path d="M12 18h3M12 13h12" stroke="#F0DCB8" stroke-width="2" stroke-linecap="round"></path></svg></div>
-          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Hulp tussen de lessen</div>
-          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Loop je ergens op vast? Vraag het me via WhatsApp of e-mail. Je hoeft niet te wachten tot de volgende les.</div>
-        </div>
-<div class="gflip-back">
-          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 10a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H20l-6 6v-6H10a4 4 0 0 1-4-4V10z" stroke="#F0DCB8" stroke-width="2" stroke-linejoin="round"></path><path d="M12 18h3M12 13h12" stroke="#F0DCB8" stroke-width="2" stroke-linecap="round"></path></svg></div>
-          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Hulp tussen de lessen</div>
-          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Loop je ergens op vast? Vraag het me via WhatsApp of e-mail. Je hoeft niet te wachten tot de volgende les.</div>
-        </div>
-</div>
-</div>
-      </div>
-      <div class="syl-pillars">
-        <div class="services-pillars">
-          <div class="sp-item">
-            <div class="sp-dot"></div>
-            <div>
-              <div class="sp-title">Beheers de taal</div>
-              <div class="sp-desc">Grammatica, uitspraak en alledaagse gesprekken, stap voor stap, zodat het blijft hangen.</div>
-            </div>
-          </div>
-          <div class="sp-item">
-            <div class="sp-dot"></div>
-            <div>
-              <div class="sp-title">Begrijp de cultuur</div>
-              <div class="sp-desc">Gewoonten, dagelijks leven en ongeschreven regels, zodat je je thuis voelt.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    
 
     <div class="syl-head"><div class="home-section-label">Curriculum</div><h2 class="home-section-title sec-title">Kies je niveau</h2></div>
     <div class="toc-tabs">
@@ -5725,6 +5602,69 @@
 
     </div>
 
+  <div style="margin-bottom:3rem;">
+      <div class="syl-head"><div class="home-section-label">De aanpak</div><h2 class="home-section-title sec-title">Hoe Ik Lesgeef</h2></div>
+      <div class="about-approach-grid">
+        <div class="about-approach-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="15" stroke="#F0DCB8" stroke-width="2"></circle><path d="M12 18l4 4 8-8" stroke="#F0DCB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 10l2 2" stroke="#F0DCB8" stroke-width="1.5" stroke-linecap="round"></path></svg></div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Rond jouw doel</div>
+          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Examen, gesprekken, werk of inburgering: elke les werkt naar wat jij nodig hebt.</div>
+        </div>
+<div class="gflip-back">
+          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="15" stroke="#F0DCB8" stroke-width="2"></circle><path d="M12 18l4 4 8-8" stroke="#F0DCB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 10l2 2" stroke="#F0DCB8" stroke-width="1.5" stroke-linecap="round"></path></svg></div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Rond jouw doel</div>
+          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Examen, gesprekken, werk of inburgering: elke les werkt naar wat jij nodig hebt.</div>
+        </div>
+</div>
+</div>
+        <div class="about-approach-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="20" height="14" rx="3" stroke="#F0DCB8" stroke-width="2"></rect><rect x="12" y="8" width="20" height="14" rx="3" stroke="#F0DCB8" stroke-width="2"></rect><path d="M16 22v4M20 22v4M13 26h10" stroke="#F0DCB8" stroke-width="2" stroke-linecap="round"></path></svg></div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Eerst spreken</div>
+          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Je leert spreken door te spreken, niet door grammaticatabellen te lezen. Je praat Nederlands vanaf je allereerste les.</div>
+        </div>
+<div class="gflip-back">
+          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="20" height="14" rx="3" stroke="#F0DCB8" stroke-width="2"></rect><rect x="12" y="8" width="20" height="14" rx="3" stroke="#F0DCB8" stroke-width="2"></rect><path d="M16 22v4M20 22v4M13 26h10" stroke="#F0DCB8" stroke-width="2" stroke-linecap="round"></path></svg></div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Eerst spreken</div>
+          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Je leert spreken door te spreken, niet door grammaticatabellen te lezen. Je praat Nederlands vanaf je allereerste les.</div>
+        </div>
+</div>
+</div>
+        <div class="about-approach-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="5" height="24" rx="1" stroke="#F0DCB8" stroke-width="2"></rect><rect x="14" y="10" width="5" height="20" rx="1" stroke="#F0DCB8" stroke-width="2"></rect><rect x="22" y="4" width="5" height="26" rx="1" stroke="#F0DCB8" stroke-width="2"></rect></svg></div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Helder materiaal</div>
+          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Werkboeken, pdf's, audio en presentaties, allemaal inbegrepen en up-to-date voor jouw niveau.</div>
+        </div>
+<div class="gflip-back">
+          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="5" height="24" rx="1" stroke="#F0DCB8" stroke-width="2"></rect><rect x="14" y="10" width="5" height="20" rx="1" stroke="#F0DCB8" stroke-width="2"></rect><rect x="22" y="4" width="5" height="26" rx="1" stroke="#F0DCB8" stroke-width="2"></rect></svg></div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Helder materiaal</div>
+          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Werkboeken, pdf's, audio en presentaties, allemaal inbegrepen en up-to-date voor jouw niveau.</div>
+        </div>
+</div>
+</div>
+        <div class="about-approach-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 10a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H20l-6 6v-6H10a4 4 0 0 1-4-4V10z" stroke="#F0DCB8" stroke-width="2" stroke-linejoin="round"></path><path d="M12 18h3M12 13h12" stroke="#F0DCB8" stroke-width="2" stroke-linecap="round"></path></svg></div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Hulp tussen de lessen</div>
+          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Loop je ergens op vast? Vraag het me via WhatsApp of e-mail. Je hoeft niet te wachten tot de volgende les.</div>
+        </div>
+<div class="gflip-back">
+          <div style="margin-bottom:0.8rem;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 10a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H20l-6 6v-6H10a4 4 0 0 1-4-4V10z" stroke="#F0DCB8" stroke-width="2" stroke-linejoin="round"></path><path d="M12 18h3M12 13h12" stroke="#F0DCB8" stroke-width="2" stroke-linecap="round"></path></svg></div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;font-weight:700;color:#F0DCB8;margin-bottom:0.5rem;">Hulp tussen de lessen</div>
+          <div style="font-size:0.84rem;color:rgba(240,220,184,0.9);line-height:1.75;">Loop je ergens op vast? Vraag het me via WhatsApp of e-mail. Je hoeft niet te wachten tot de volgende les.</div>
+        </div>
+</div>
+</div>
+      </div>
+      
+    </div>
+
 
     <!-- Why Dutch section -->
     <div style="margin-bottom:3.5rem;">
@@ -6042,6 +5982,40 @@
   <div class="contact-page">
     <div class="page-head"><div class="page-title" id="contactTitle"></div>
     <p class="page-sub">Boek een les of pakket en bekijk hoe je kunt betalen</p></div>
+    <div class="booking-section">
+    <div class="booking-inner">
+      <div class="home-section-label">Aan de slag</div>
+      <h2 class="home-section-title">Begin met een proefles van 30 minuten</h2>
+      <div style="text-align:center;margin:1.4rem 0 0.6rem;">
+        <button class="btn-ghost-accent" type="button" style="padding:0.9rem 2rem; font-family:'Orbitron',sans-serif; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700;" onclick="bookTrial()">Kies een tijd voor je proefles van €12</button>
+      </div>
+      <div class="booking-cal-wrap">
+        <div class="booking-cal-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span>Boeken via Google Calendar</span>
+        </div>
+        <p class="booking-freeline">Voordat je je eerste pakket bij Talking Dutch boekt, beginnen we met een proefles van 30 minuten voor €12. We bespreken je doelen, bepalen je niveau en spreken een tempo af. Op basis daarvan maak ik een persoonlijk plan. Boeken gaat in drie stappen:</p>
+        <div class="booking-steps">
+          <div class="booking-step">
+            <div class="booking-step-num">01</div>
+            <div class="booking-step-title">Kies een tijd</div>
+            <div class="booking-step-desc">Kies een vrij moment op mijn <a href="https://calendar.app.google/hLvrLxGvtNZg5TCt6" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">boekingspagina</a>. Je krijgt meteen een bevestiging met je Google Meet-link.</div>
+          </div>
+          <div class="booking-step">
+            <div class="booking-step-num">02</div>
+            <div class="booking-step-title">Betaal €12</div>
+            <div class="booking-step-desc">Betaal via <a href="https://paypal.me/jonathanvanhassel34/12EUR" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">PayPal</a> of per bankoverschrijving. Na je boeking mail ik je mijn bankgegevens.</div>
+          </div>
+          <div class="booking-step">
+            <div class="booking-step-num">03</div>
+            <div class="booking-step-title">Volg de les</div>
+            <div class="booking-step-desc">Open de Google Meet-link op het geboekte tijdstip. Meteen een pakket? Gebruik het winkelwagentje of het contactformulier.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
     <div class="contact-hero">
       <div class="contact-kicker">Boek een les / Neem contact op</div>
       <h2 class="contact-title">Boek een les bij Talking Dutch</h2>
@@ -6702,7 +6676,10 @@ window.addEventListener('load', function () {
 </script>
 <script>
 // Trial lesson: open the Google Calendar booking page
-window.bookTrial = function () { window.open('https://calendar.app.google/hLvrLxGvtNZg5TCt6', '_blank', 'noopener'); };
+window.bookTrial = function () {
+  if (typeof show === 'function') show('contact');
+  setTimeout(function () { var b = document.querySelector('#contact .booking-section'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350);
+};
 </script>
 <script>
 // Reviews: every card gets the height of the tallest one
