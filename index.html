@@ -1529,8 +1529,8 @@
   html body #home .aud-card::after { content: "→"; position: absolute; right: 1.2rem; bottom: 1.05rem; color: #F0781E; font-size: 1.1rem; transition: transform .2s; }
   html body #home .aud-card:hover::after { transform: translateX(4px); }
   html body #home .aud-card { position: relative; }
-  html body #home .aud-facts { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 0.6rem; padding: 0; margin: 2.2rem auto 0; max-width: 980px; }
-  html body #home .aud-facts li { padding: 0.45rem 0.95rem; border: 1px solid rgba(240,220,184,0.18); border-radius: 999px; background: rgba(255,255,255,0.03); color: rgba(240,220,184,0.88); font-size: 0.9rem; }
+  html body #home .aud-facts { list-style: none; display: flex; flex-direction: column; align-items: flex-start; width: fit-content; gap: 0.6rem; padding: 0; margin: 2.2rem auto 0; }
+  html body #home .aud-facts li { padding: 0; border: 0; border-radius: 0; background: none; color: rgba(240,220,184,0.92); font-size: 1rem; text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
   html body #home .aud-facts li::before { content: "✓ "; color: #F0781E; }
   html body #home .aud-section .hero-cta { margin-top: 2rem !important; }
   html body #syllabus .page-content > .syl-head { order: -1 !important; margin-bottom: 2rem; }
@@ -1539,6 +1539,12 @@
   html body #services .pkg-intro p { text-align: center !important; margin-top: 1.2rem !important; }
   /* Keep the euro sign and the amount on one line (e.g. €2,625) */
   html body .price-card .price-amount, html body .price-table .pt-price { white-space: nowrap !important; }
+  /* Centre the page subtext on desktop, under the title */
+  @media (min-width: 1200px) { html body #courseware .page-sub, html body #contact .page-sub { width: max-content !important; left: 0 !important; translate: none !important; margin-left: auto !important; margin-right: auto !important; } }
+  /* Centre the subtext on courseware, about and contact (desktop) */
+  @media (min-width: 1200px) { html body :is(#courseware, #about, #contact).page .page-sub { position: relative !important; left: 50% !important; translate: -50% 0 !important; width: max-content !important; min-width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; text-align: center !important; } }
+  /* Lower the homepage photo so the top of the head stays in frame */
+  html body #home.page .page-photo img { object-position: center 22% !important; }
   html body .footer-cta-text { margin: 0 0 0.6rem; font-size: 0.92rem; line-height: 1.55; color: rgba(240,220,184,0.75); }
   html body .footer-col-group a.footer-cta-btn { display: inline-flex; align-self: flex-start; padding: 0.7rem 1.3rem; border-radius: 999px; border: 1.5px solid rgba(240,120,30,0.9); background: rgba(240,120,30,0.16); color: #ffd9b0; font-weight: 600; transition: background .25s, transform .25s; }
   html body .footer-col-group a.footer-cta-btn:hover { background: rgba(240,120,30,0.32); color: #F0DCB8; transform: translateY(-2px); }
@@ -3435,7 +3441,6 @@
       <a class="aud-card" href="nederlands-voor-beginners.html"><span class="aud-title">Beginners</span><span class="aud-level">A1 – A2</span></a>
     </div>
     <ul class="aud-facts"><li>Live via Google Meet</li><li>Afspraken van 60 minuten</li><li>Privé of in een groep tot 6</li><li>A1–C2, NT2 &amp; inburgeringsexamens</li><li>Uitleg van Engels naar Nederlands</li></ul>
-    <div class="hero-cta"><button class="booking-gcal-btn td-pill" type="button" onclick="bookTrial()">Boek een proefles van €12</button><div class="hero-cta-meta">30 minuten · online · persoonlijk leerplan</div></div>
     <!-- Dutch culture section -->
     <div style="margin-top:2.5rem;">
       <div class="home-section-label">De cultuur</div>
@@ -3452,6 +3457,7 @@
   <!-- ── PACKAGE DEALS ── -->
   
 
+    <div class="hero-cta"><button class="booking-gcal-btn td-pill" type="button" onclick="bookTrial()">Boek een proefles van €12</button><div class="hero-cta-meta">30 minuten · online · persoonlijk leerplan</div></div>
 </div>
 
 <!-- ══════════ COURSEWARE ══════════ -->
