@@ -5463,6 +5463,8 @@ f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&d
   <div class="nr-drawer-head"><h3>Je winkelwagen</h3><button type="button" class="nr-x" data-close aria-label="Sluiten">&times;</button></div>
   <div class="nr-drawer-body" id="nrCartBody"></div>
   <div class="nr-drawer-foot" id="nrCartFoot">
+    <p class="nr-note" id="nrCartDisc" style="text-align:left;margin:0 0 .6rem;"></p>
+    <p class="nr-note" style="text-align:left;margin:0 0 .6rem;">Combineer twee of meer pakketten voor korting: vanaf 10 uur 1%, vanaf 25 uur 3%, vanaf 50 uur 5%, vanaf 100 uur 8%. Bonusminuten: vanaf 10 lessen 30 min, vanaf 25 lessen 60 min, 50 lessen 120 min.</p>
     <div class="nr-total"><span>Totaal</span><strong id="nrCartTotal">€0</strong></div>
     <button type="button" class="nr-cta" id="nrCheckout">Bestelling aanvragen</button>
     <p class="nr-note">Nu nog niets betalen. Ik bevestig je bestelling en stuur de betaalgegevens per e-mail.</p>
@@ -5515,7 +5517,14 @@ f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&d
         '<button type="button" class="nr-rm" data-rm="' + i + '">' + L.c_remove + '</button></div></div>';
     }).join('');
     body.querySelectorAll('.nr-item-name').forEach(function (el, i) { el.textContent = cart[i].name; });
-    $('nrCartTotal').textContent = fmt(total);
+    var H = 0;
+    cart.forEach(function (it) { var m = /^(\d+)/.exec(it.name); H += (m ? parseInt(m[1], 10) : 0) * it.qty; });
+    var pct = cart.length >= 2 ? (H >= 100 ? 8 : H >= 50 ? 5 : H >= 25 ? 3 : H >= 10 ? 1 : 0) : 0;
+    var disc = Math.round(total * pct / 100);
+    var bon = H >= 50 ? 120 : H >= 25 ? 60 : H >= 10 ? 30 : 0;
+    window.__cartSummary = { total: total, pct: pct, disc: disc, bon: bon, hours: H };
+    $('nrCartTotal').textContent = fmt(total - disc);
+    $('nrCartDisc').textContent = (pct ? 'Korting op gecombineerde bestelling ' + pct + '%: −' + fmt(disc) + '. ' : '') + (bon ? 'Bonus: ' + bon + ' gratis minuten. ' : '') + 'Lessen: ' + H;
     body.querySelectorAll('[data-inc]').forEach(function (b) { b.onclick = function () { cart[+b.dataset.inc].qty++; save(); renderCart(); }; });
     body.querySelectorAll('[data-dec]').forEach(function (b) { b.onclick = function () { var it = cart[+b.dataset.dec]; it.qty--; if (it.qty < 1) cart.splice(+b.dataset.dec, 1); save(); renderCart(); }; });
     body.querySelectorAll('[data-rm]').forEach(function (b) { b.onclick = function () { cart.splice(+b.dataset.rm, 1); save(); renderCart(); }; });
@@ -5529,7 +5538,10 @@ f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&d
   $('nrCheckout').addEventListener('click', function () {
     if (!cart.length) return;
     var total = 0, lines = cart.map(function (i) { total += priceOf(i.name) * i.qty; return '• ' + i.qty + ' × ' + i.name; });
-    var msg = L.order + '\n' + lines.join('\n') + '\n' + L.c_total + ': ' + fmt(total);
+    var sm = window.__cartSummary || { total: total, pct: 0, disc: 0, bon: 0 };
+    var msg = L.order + '\n' + lines.join('\n') + '\n' + L.c_total + ': ' + fmt(sm.total - sm.disc) +
+      (sm.pct ? '\nKorting gecombineerde bestelling ' + sm.pct + '%: -' + fmt(sm.disc) : '') +
+      (sm.bon ? '\nBonus: ' + sm.bon + ' gratis minuten' : '') + '\nStuur me de betaalopties alsjeblieft.';
     try { __pendingPackage = cart[0].name; } catch (e) {}
     closeAll(); show('contact');
     setTimeout(function () { var t = $('qbfMessage'); if (t) t.value = msg; }, 80);
