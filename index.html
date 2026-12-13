@@ -5281,7 +5281,9 @@
         throw new Error('send failed');
       }
     } catch (err) {
-      setStatus('Er ging iets mis. Stuur me een e-mail op <a href="mailto:'+EMAIL+'" style="color:inherit;text-decoration:underline;">'+EMAIL+'</a> of stuur me een bericht via ' + waLink + '.', false);
+      console.error('Contact form send failed', err);
+      const mailto = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(payload.subject) + '&body=' + encodeURIComponent('Name: ' + payload.name + '\nEmail: ' + payload.email + '\nPackage: ' + payload.package + '\nPreferred days/times: ' + payload.preferred_days_times + '\n\n' + payload.message);
+      setStatus('Sorry, het formulier kon niet verzonden worden. <a href="'+mailto+'" style="color:inherit;text-decoration:underline;">Stuur je aanvraag per e-mail</a> of stuur me een bericht via ' + waLink + '.', false);
     } finally {
       btn.disabled = false;
     }
