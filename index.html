@@ -5219,6 +5219,7 @@
   // Setup: create a free access key at https://web3forms.com (enter your email there), then paste it below.
   const CONTACT_FORM_KEY = 'fe75e56d-24f8-4c74-bb3d-401c9b1de4a8';
   const WHATSAPP_FALLBACK = 'https://wa.me/31614479334';
+  const EMAIL = 'vanhassel1988@gmail.com';
 
 
   // ── Spam / sales filter: only lesson requests get through ──
@@ -5280,7 +5281,7 @@
         throw new Error('send failed');
       }
     } catch (err) {
-      setStatus('Er ging iets mis. Probeer het opnieuw of stuur me een bericht via ' + waLink + '.', false);
+      setStatus('Er ging iets mis. Stuur me een e-mail op <a href="mailto:'+EMAIL+'" style="color:inherit;text-decoration:underline;">'+EMAIL+'</a> of stuur me een bericht via ' + waLink + '.', false);
     } finally {
       btn.disabled = false;
     }
@@ -6007,6 +6008,7 @@
               <textarea id="qbfMessage" rows="3" placeholder="Je niveau, je doelen, of iets anders wat ik moet weten"></textarea>
             </div>
             <p id="qbfStatus" class="qbf-note" role="status" aria-live="polite" style="margin-top:0.6rem;"></p>
+            <p class="qbf-note" style="margin-top:0.4rem;">Mail me gerust: <a href="mailto:vanhassel1988@gmail.com" style="color:var(--accent);text-decoration:underline;">vanhassel1988@gmail.com</a></p>
           </form>
         </div>
       </div>
