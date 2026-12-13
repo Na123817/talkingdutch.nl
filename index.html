@@ -5542,9 +5542,8 @@ f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&d
     var msg = L.order + '\n' + lines.join('\n') + '\n' + L.c_total + ': ' + fmt(sm.total - sm.disc) +
       (sm.pct ? '\nKorting gecombineerde bestelling ' + sm.pct + '%: -' + fmt(sm.disc) : '') +
       (sm.bon ? '\nBonus: ' + sm.bon + ' gratis minuten' : '') + '\nStuur me de betaalopties alsjeblieft.';
-    try { __pendingPackage = cart[0].name; } catch (e) {}
-    closeAll(); show('contact');
-    setTimeout(function () { var t = $('qbfMessage'); if (t) t.value = msg; }, 80);
+    var mailto = 'mailto:vanhassel1988@gmail.com?subject=' + encodeURIComponent('Bestelaanvraag: Talking Dutch') + '&body=' + encodeURIComponent(msg);
+    window.location.href = mailto;
   });
 
   // ── Login / Register ──
