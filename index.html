@@ -3418,6 +3418,10 @@ html body .footer-col-heading { color: #FFA24D !important; }
 /* Wise: same box as PayPal and Revolut (40x28) */
 html body .payment-method-icon .pm-logo.pm-logo-wise { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 28px; min-width: 40px; padding: 0; background: #9FE870; border-radius: 5px; box-shadow: 0 1px 4px rgba(0,0,0,0.35); overflow: hidden; }
 html body .payment-method-icon .pm-logo.pm-logo-wise img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; display: block; }
+
+/* Payment logos are links */
+html body .payment-method-icon .pm-link { display: inline-block; line-height: 0; border-radius: 5px; }
+html body .payment-method-icon .pm-link:hover .pm-logo { filter: brightness(1.12); }
 </style>
 </head>
 <body>
@@ -5776,23 +5780,23 @@ html body .payment-method-icon .pm-logo.pm-logo-wise img { width: 100%; height: 
         <h2 class="payment-methods-title">Betaalmethoden</h2>
         <div class="payment-methods-grid">
           <div class="payment-method-card">
-            <div class="payment-method-icon"><span class="pm-logo"><svg height="22" width="22" viewBox="0 0 24 24" fill="#003087" aria-hidden="true"><path d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg></span></div>
+            <div class="payment-method-icon"><a class="pm-link" href="https://paypal.me/jonathanvanhassel34" target="_blank" rel="noopener" aria-label="PayPal"><span class="pm-logo"><svg height="22" width="22" viewBox="0 0 24 24" fill="#003087" aria-hidden="true"><path d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg></span></a></div>
             <div class="payment-method-name">PayPal</div>
-            <div class="payment-method-detail">Betaal via <a href="https://paypal.me/jonathanvanhassel34" target="_blank" rel="noopener">paypal.me/jonathanvanhassel34</a>. Ook met kaart te betalen, zonder PayPal-account.</div>
+            <div class="payment-method-detail">Klik op het PayPal-logo om te betalen. Ook met kaart te betalen, zonder PayPal-account.</div>
           </div>
           <div class="payment-method-card">
-            <div class="payment-method-icon"><span class="pm-logo"><svg height="22" width="22" viewBox="0 0 24 24" fill="#191C1F" aria-hidden="true"><path d="M20.9133 6.9566C20.9133 3.1208 17.7898 0 13.9503 0H2.424v3.8605h10.9782c1.7376 0 3.177 1.3651 3.2087 3.043.016.84-.2994 1.633-.8878 2.2324-.5886.5998-1.375.9303-2.2144.9303H9.2322a.2756.2756 0 0 0-.2755.2752v3.431c0 .0585.018.1142.052.1612L16.2646 24h5.3114l-7.2727-10.094c3.6625-.1838 6.61-3.2612 6.61-6.9494zM6.8943 5.9229H2.424V24h4.4704z"/></svg></span></div>
+            <div class="payment-method-icon"><a class="pm-link" href="https://revolut.me/jonath4uch?currency=EUR&amp;amount=1200" target="_blank" rel="noopener" aria-label="Revolut"><span class="pm-logo"><svg height="22" width="22" viewBox="0 0 24 24" fill="#191C1F" aria-hidden="true"><path d="M20.9133 6.9566C20.9133 3.1208 17.7898 0 13.9503 0H2.424v3.8605h10.9782c1.7376 0 3.177 1.3651 3.2087 3.043.016.84-.2994 1.633-.8878 2.2324-.5886.5998-1.375.9303-2.2144.9303H9.2322a.2756.2756 0 0 0-.2755.2752v3.431c0 .0585.018.1142.052.1612L16.2646 24h5.3114l-7.2727-10.094c3.6625-.1838 6.61-3.2612 6.61-6.9494zM6.8943 5.9229H2.424V24h4.4704z"/></svg></span></a></div>
             <div class="payment-method-name">Revolut</div>
             <div class="payment-method-detail">Euro-overschrijving (IBAN), en Visa of Mastercard. Mail me op <a href="mailto:vanhassel1988@gmail.com">vanhassel1988@gmail.com</a> voor de gegevens.</div>
           </div>
           <div class="payment-method-card">
-            <div class="payment-method-icon"><span class="pm-logo pm-logo-wise"><img src="wise-logo.png" alt="Wise"></span></div>
+            <div class="payment-method-icon"><a class="pm-link" href="https://wise.com/pay/r/H--a9yBRtoVEq8c" target="_blank" rel="noopener" aria-label="Wise"><span class="pm-logo pm-logo-wise"><img src="wise-logo.png" alt="Wise"></span></a></div>
             <div class="payment-method-name">Wise</div>
             <div class="payment-method-detail">USD-bankrekening. Mail me op <a href="mailto:vanhassel1988@gmail.com">vanhassel1988@gmail.com</a> voor de gegevens.</div>
           </div>
 
                 </div>
-        <p class="payment-intl-note"><strong>Betaalgegevens komen alleen van vanhassel1988@gmail.com of deze website.</strong> Met de Wise- en Revolut-betaallinks kun je in euro's betalen. Wise (proefles 12 USD): <a href="https://wise.com/pay/r/H--a9yBRtoVEq8c" target="_blank" rel="noopener">wise.com/pay/r/H--a9yBRtoVEq8c</a></p>
+        <p class="payment-intl-note"><strong>Betaalgegevens komen alleen van vanhassel1988@gmail.com of deze website.</strong> Klik op het Revolut-logo om in euro's te betalen. Klik op het Wise-logo voor de proefles van 12 USD.</p>
         <p class="payment-intl-note"><strong>Betaal je van buiten Europa?</strong> Geen probleem. Betaal in USD of een andere valuta; het bedrag wordt automatisch omgerekend. Je kunt ook betalen via IBAN, met creditcard, of in een aparte valuta.</p>
       </div>
   </div>
