@@ -1442,7 +1442,7 @@
   html body .page-title .pt-cursor, html body #heroLine1 + .pt-cursor, html body .hero .pt-cursor { width: 3px !important; height: 1.05em !important; background: #FFA24D !important; margin-left: -0.15em !important; box-shadow: 0 0 6px rgba(255,162,77,0.6); }
   html body .ts-cur { border-left: 3px solid #F0DCB8 !important; margin-left: 2px !important; box-shadow: none; }
   html body .payment-method-icon .pm-logo.pm-logo-plain { background: none; box-shadow: none; padding: 0; min-width: 0; height: 28px; }
-  html body .payment-method-icon .pm-logo-plain img { height: 28px; width: auto; display: block; }
+  html body .payment-method-icon .pm-logo-plain img { height: 28px; width: auto; display: block; border-radius: 6px; }
   @media (min-width: 1200px) { html body .page .page-sub { white-space: nowrap !important; max-width: calc(100vw - 2rem) !important; width: max-content !important; margin-left: 0 !important; margin-right: 0 !important; position: relative; left: 50%; translate: -50% 0; text-align: center !important; } }
   html body .page figure.page-photo { overflow: hidden; }
   /* Pillars under "How I Teach" on the Syllabus page */
@@ -1481,8 +1481,8 @@
   html body #nrLoginModal input:focus { border-color: rgba(240,120,30,0.9); }
   html body #nrLoginModal input[hidden] { display: none; }
   html body #nrLoginModal input::placeholder { color: rgba(240,220,184,0.5); }
-  html body .td-auth-google { display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%; padding: 0.8rem 1rem; border-radius: 999px; border: 1px solid rgba(240,220,184,0.35); background: #fff; color: #222; font: 600 0.95rem 'Barlow', sans-serif; cursor: pointer; }
-  html body .td-auth-google:hover { background: #f1f1f1; }
+  html body .td-auth-google { display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%; padding: 0.8rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); background: #000; color: #fff; font: 600 0.95rem 'Barlow', sans-serif; cursor: pointer; }
+  html body .td-auth-google:hover { background: #111; }
   html body .td-auth-or { display: flex; align-items: center; gap: 0.8rem; margin: 1rem 0; color: rgba(240,220,184,0.6); font-size: 0.85rem; }
   html body .td-auth-or::before, html body .td-auth-or::after { content: ""; flex: 1; height: 1px; background: rgba(240,220,184,0.2); }
   html body #nrLoginModal .td-auth-msg { margin: 0; min-height: 0; font-size: 0.88rem; color: #ff9b7a; line-height: 1.4; }
@@ -2655,7 +2655,7 @@
     padding: 1.6rem;
   }
   /* Approach cards: black backs */
-  html body .page.page:not(#contact) .about-approach-card .gflip-back { background: #000 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html body .page.page:not(#contact) .about-approach-card .gflip-back { background: #000 !important; border: 1px solid #000 !important; border-top: 2px solid #000 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .about-portrait {
     border-radius: 18px;
     border: 2px solid var(--border);
@@ -3385,6 +3385,20 @@
   @keyframes tdFadeIn { from { opacity: 0; } to { opacity: 1; } }
   body { animation: tdFadeIn .3s ease-out both; }
   @media (prefers-reduced-motion: reduce) { body { animation: none; } }
+
+/* Plan cards: no flip; all text on the front; hover only brightens */
+html body :is(#home, #services).page.page .price-card .gflip-inner,
+html body :is(#home, #services).page.page .price-card:hover .gflip-inner,
+html body :is(#home, #services).page.page .price-card:focus-within .gflip-inner { transform: none !important; }
+html body :is(#home, #services).page.page .price-card .gflip-back { display: none !important; }
+html body :is(#home, #services).page.page .price-card .gflip-front.gflip-front { aspect-ratio: auto !important; height: auto !important; min-height: 100%; justify-content: flex-start !important; padding: 1.8rem 1.5rem !important; transition: filter .25s ease; }
+html body :is(#home, #services).page.page .price-card .gflip-front.gflip-front :is(.price-note, .price-features, .price-tier) { display: block !important; }
+html body :is(#home, #services).page.page .price-card:hover .gflip-front.gflip-front { filter: brightness(1.22); }
+/* Desktop nav: tabs sit on the right, space after TD */
+@media (min-width: 1101px) {
+  html body nav > a#tab-about { margin-left: auto !important; }
+  html body nav > a[id^="tab-"]:last-of-type { margin-right: 0.4rem !important; }
+}
 </style>
 </head>
 <body>
@@ -3463,8 +3477,7 @@
   <!-- ── PACKAGE DEALS ── -->
   
 
-    <div class="hero-cta"><button class="booking-gcal-btn td-pill" type="button" onclick="bookTrial()">Boek een proefles van €12</button><div class="hero-cta-meta">30 minuten · online · persoonlijk leerplan</div></div>
-</div>
+    </div>
 
 <!-- ══════════ COURSEWARE ══════════ -->
 <div class="page" id="courseware">
@@ -5208,7 +5221,8 @@
     document.getElementById('blog-list').style.display = 'none';
     document.querySelectorAll('.blog-article').forEach(a => a.classList.remove('active'));
     document.getElementById('article-' + id).classList.add('active');
-    window.scrollTo(0,0);
+    var art=document.getElementById('article-' + id);
+    window.scrollTo({top: Math.max(0, art.getBoundingClientRect().top + window.pageYOffset - 90), behavior: 'instant'});
     refreshScrollReveal();
   }
   function closeArticle() {
