@@ -3409,6 +3409,11 @@ html body .cw-item { border-top: 1px solid rgba(255,159,67,0.35); padding-top: 1
 html body .cw-item h3 { margin: 0 0 0.6rem; font: 700 0.8rem 'Orbitron', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #FFB366; }
 html body .cw-item p { margin: 0; color: #f0e6d6; line-height: 1.7; font-size: 0.95rem; }
 @media (max-width: 860px) { html body .cw-explain { grid-template-columns: 1fr; } }
+
+/* Tabs: idle = page-title orange; hover/click = the previous idle orange. Footer headings = title orange */
+html body nav > a[id^="tab-"] { color: #FFA24D !important; -webkit-text-fill-color: #FFA24D !important; }
+html body nav > a[id^="tab-"]:hover, html body nav > a[id^="tab-"].active { color: #e87722 !important; -webkit-text-fill-color: #e87722 !important; }
+html body .footer-col-heading { color: #FFA24D !important; }
 </style>
 </head>
 <body>
