@@ -1481,8 +1481,8 @@
   html body #nrLoginModal input:focus { border-color: rgba(240,120,30,0.9); }
   html body #nrLoginModal input[hidden] { display: none; }
   html body #nrLoginModal input::placeholder { color: rgba(240,220,184,0.5); }
-  html body .td-auth-google { display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%; padding: 0.8rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); background: #000; color: #fff; font: 600 0.95rem 'Barlow', sans-serif; cursor: pointer; }
-  html body .td-auth-google:hover { background: #111; }
+  html body .td-auth-google { display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%; padding: 0.8rem 1rem; border-radius: 999px; border: 0; background: transparent; color: #fff; font: 600 0.95rem 'Barlow', sans-serif; cursor: pointer; }
+  html body .td-auth-google:hover { opacity: 0.85; }
   html body .td-auth-or { display: flex; align-items: center; gap: 0.8rem; margin: 1rem 0; color: rgba(240,220,184,0.6); font-size: 0.85rem; }
   html body .td-auth-or::before, html body .td-auth-or::after { content: ""; flex: 1; height: 1px; background: rgba(240,220,184,0.2); }
   html body #nrLoginModal .td-auth-msg { margin: 0; min-height: 0; font-size: 0.88rem; color: #ff9b7a; line-height: 1.4; }
@@ -3386,18 +3386,12 @@
   body { animation: tdFadeIn .3s ease-out both; }
   @media (prefers-reduced-motion: reduce) { body { animation: none; } }
 
-/* Plan cards: no flip; all text on the front; hover only brightens */
-html body :is(#home, #services).page.page .price-card .gflip-inner,
-html body :is(#home, #services).page.page .price-card:hover .gflip-inner,
-html body :is(#home, #services).page.page .price-card:focus-within .gflip-inner { transform: none !important; }
-html body :is(#home, #services).page.page .price-card .gflip-back { display: none !important; }
-html body :is(#home, #services).page.page .price-card .gflip-front.gflip-front { aspect-ratio: auto !important; height: auto !important; min-height: 100%; justify-content: flex-start !important; padding: 1.8rem 1.5rem !important; transition: filter .25s ease; }
-html body :is(#home, #services).page.page .price-card .gflip-front.gflip-front :is(.price-note, .price-features, .price-tier) { display: block !important; }
-html body :is(#home, #services).page.page .price-card:hover .gflip-front.gflip-front { filter: brightness(1.22); }
 /* Desktop nav: tabs sit on the right, space after TD */
 @media (min-width: 1101px) {
   html body nav > a#tab-about { margin-left: auto !important; }
-  html body nav > a[id^="tab-"]:last-of-type { margin-right: 0.4rem !important; }
+  html body nav > a#tab-contact { margin-right: 0.4rem !important; }
+  @media (min-width: 1280px) { html body nav > a#tab-contact { margin-right: 2.5rem !important; } }
+  @media (min-width: 1500px) { html body nav > a#tab-contact { margin-right: 6.5rem !important; } }
 }
 </style>
 </head>
@@ -3466,8 +3460,7 @@ html body :is(#home, #services).page.page .price-card:hover .gflip-front.gflip-f
       <div class="home-section-label">De cultuur</div>
       <h2 class="home-section-title sec-title" style="margin-bottom:1.2rem;">De Nederlandse Samenleving Begrijpen</h2>
       <div style="max-width:680px;margin:0 auto;">
-        <p style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;margin-bottom:1rem;">Nederlanders zijn direct: ze zeggen wat ze bedoelen. Dat is niet onbeleefd. Het komt voort uit eerlijkheid en efficiëntie. Als je dat weet, worden wonen, werken en studeren in Nederland een stuk makkelijker.</p>
-        <p style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;margin-bottom:1rem;">Het <em>poldermodel</em>, de Nederlandse gewoonte om te praten tot iedereen het eens is, zie je overal terug, van de politiek tot op kantoor. Wie zulke codes begrijpt, maakt echt contact met Nederlanders.</p>
+                <p style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;margin-bottom:1rem;">Het <em>poldermodel</em>, de Nederlandse gewoonte om te praten tot iedereen het eens is, zie je overal terug, van de politiek tot op kantoor. Wie zulke codes begrijpt, maakt echt contact met Nederlanders.</p>
         <p style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;">Daarom hoort cultuur bij elke les. We behandelen gewoonten, humor, het dagelijks leven en sociale normen, want echt vloeiend spreken betekent dat je de mensen begrijpt, niet alleen de woorden.</p>
       </div>
     </div>
@@ -5650,8 +5643,7 @@ html body :is(#home, #services).page.page .price-card:hover .gflip-front.gflip-f
         <h3>Klaar om het zelf te proberen?</h3>
         <p>Lees een van de artikelen hierboven, en zet daarna de volgende stap: een proefles van 30 minuten waarin we samen kijken waar jij nu staat en welk pakket het best bij je doelen past.</p>
       </div>
-      <div class="page-cta"><button onclick="bookTrial()" class="btn-cta">Boek een proefles</button></div>
-    </div>
+          </div>
 
     <!-- Article: Stigmas -->
     <div class="blog-article" id="article-stigmas">
