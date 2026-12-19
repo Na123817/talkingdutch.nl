@@ -3433,8 +3433,8 @@ html body nav .nav-logo, html body nav .nav-logo:hover, html body nav .nav-logo:
 /* Tabs: one symmetric hover pill for every tab, Contact included */
 @media (min-width: 1101px) {
   html body nav > a[id^="tab-"] { display: inline-flex !important; align-items: center; box-sizing: border-box; height: 40px; padding: 0 0.8rem !important; line-height: 1 !important; border-radius: 999px !important; }
-  html body nav > a[id^="tab-"]:hover { background: rgba(232,119,34,0.14) !important; }
-  html body nav > a[id^="tab-"].active:not(:hover) { background: transparent !important; }
+  html body nav > a[id^="tab-"]:hover, html body nav > a[id^="tab-"].active { background: rgba(232,119,34,0.14) !important; }
+  html body nav > a#tab-contact.active:not(:hover) { background: transparent !important; }
   html body nav > a#tab-contact { padding-left: 0.8rem !important; padding-right: 0.8rem !important; text-align: center; justify-content: center; }
 }
 </style>
