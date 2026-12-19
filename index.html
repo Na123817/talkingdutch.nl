@@ -3412,16 +3412,21 @@ html body .cw-item p { margin: 0; color: #f0e6d6; line-height: 1.7; font-size: 0
 
 /* Tabs: idle = page-title orange; hover/click = the previous idle orange. Footer headings = title orange */
 html body nav > a[id^="tab-"] { color: #FFA24D !important; -webkit-text-fill-color: #FFA24D !important; }
-html body nav > a[id^="tab-"]:hover, html body nav > a[id^="tab-"].active { color: #e87722 !important; -webkit-text-fill-color: #e87722 !important; }
+html body nav > a[id^="tab-"]:hover, html body nav > a[id^="tab-"].active { color: #FFA24D !important; -webkit-text-fill-color: #FFA24D !important; text-shadow: 0 0 3px #0a0603, 0 0 3px #0a0603, 0 1px 2px #0a0603 !important; }
+html body nav > a[id^="tab-"]:hover, html body nav > .nav-logo:hover { background: rgba(232,119,34,0.14) !important; border-radius: 999px; }
+html body nav > .nav-logo { border-radius: 999px; transition: background .2s ease; }
 html body .footer-col-heading { color: #FFA24D !important; }
 
 /* Wise: same box as PayPal and Revolut (40x28) */
 html body .payment-method-icon .pm-logo.pm-logo-wise { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 28px; min-width: 40px; padding: 0; background: #9FE870; border-radius: 5px; box-shadow: 0 1px 4px rgba(0,0,0,0.35); overflow: hidden; }
-html body .payment-method-icon .pm-logo.pm-logo-wise img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; display: block; }
+html body .payment-method-icon .pm-logo.pm-logo-wise img { width: 100%; height: 100%; object-fit: fill; border-radius: 0; display: block; }
 
 /* Payment logos are links */
 html body .payment-method-icon .pm-link { display: inline-block; line-height: 0; border-radius: 5px; }
 html body .payment-method-icon .pm-link:hover .pm-logo { filter: brightness(1.12); }
+
+/* Header pay button: same style as the Login pill */
+html body .nr-pill.nr-pay { white-space: nowrap; margin-right: 0.4rem; }
 </style>
 </head>
 <body>
@@ -3438,6 +3443,7 @@ html body .payment-method-icon .pm-link:hover .pm-logo { filter: brightness(1.12
   <div class="nav-right">
     <button type="button" class="nr-icon" id="nrSearchBtn" aria-label="Zoeken" title="Zoeken"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button type="button" class="nr-icon" id="nrLinksBtn" aria-label="Handige links" title="Handige links" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button>
+    <button type="button" class="nr-pill nr-pay" onclick="if(typeof show==='function')show('contact');setTimeout(function(){var e=document.querySelector('#contact .payment-methods');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},350)">Betaal en boek je proefles van €12</button>
     <button type="button" class="nr-pill" id="nrLoginBtn">Inloggen</button>
     <button type="button" class="nr-icon" id="nrCartBtn" aria-label="Winkelwagen" title="Winkelwagen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h2.5l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L20.5 7H5.4"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="nr-badge" id="nrBadge" hidden>0</span></button>
   </div>
@@ -5688,10 +5694,7 @@ html body .payment-method-icon .pm-link:hover .pm-logo { filter: brightness(1.12
     <div class="booking-inner">
       <div class="home-section-label">Aan de slag</div>
       <h2 class="home-section-title">Begin met een proefles van 30 minuten</h2>
-      <div style="text-align:center;margin:1.4rem 0 0.6rem;">
-        <button class="btn-ghost-accent" type="button" style="padding:0.9rem 2rem; font-family:'Orbitron',sans-serif; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700;" onclick="if(typeof show==='function')show('contact');setTimeout(function(){var e=document.querySelector('#contact .payment-methods');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},350)">Betaal en boek je proefles van €12</button>
-      </div>
-      <div class="booking-cal-wrap">
+            <div class="booking-cal-wrap">
         <div class="booking-cal-header">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
           <span>Boeken via Google Calendar</span>
@@ -5787,12 +5790,12 @@ html body .payment-method-icon .pm-link:hover .pm-logo { filter: brightness(1.12
           <div class="payment-method-card">
             <div class="payment-method-icon"><a class="pm-link" href="https://revolut.me/jonath4uch?currency=EUR&amp;amount=1200" target="_blank" rel="noopener" aria-label="Revolut"><span class="pm-logo"><svg height="22" width="22" viewBox="0 0 24 24" fill="#191C1F" aria-hidden="true"><path d="M20.9133 6.9566C20.9133 3.1208 17.7898 0 13.9503 0H2.424v3.8605h10.9782c1.7376 0 3.177 1.3651 3.2087 3.043.016.84-.2994 1.633-.8878 2.2324-.5886.5998-1.375.9303-2.2144.9303H9.2322a.2756.2756 0 0 0-.2755.2752v3.431c0 .0585.018.1142.052.1612L16.2646 24h5.3114l-7.2727-10.094c3.6625-.1838 6.61-3.2612 6.61-6.9494zM6.8943 5.9229H2.424V24h4.4704z"/></svg></span></a></div>
             <div class="payment-method-name">Revolut</div>
-            <div class="payment-method-detail">Euro-overschrijving (IBAN), en Visa of Mastercard. Mail me op <a href="mailto:vanhassel1988@gmail.com">vanhassel1988@gmail.com</a> voor de gegevens.</div>
+            <div class="payment-method-detail">Euro-overschrijving (IBAN), en Visa of Mastercard.</div>
           </div>
           <div class="payment-method-card">
             <div class="payment-method-icon"><a class="pm-link" href="https://wise.com/pay/r/H--a9yBRtoVEq8c" target="_blank" rel="noopener" aria-label="Wise"><span class="pm-logo pm-logo-wise"><img src="wise-logo.png" alt="Wise"></span></a></div>
             <div class="payment-method-name">Wise</div>
-            <div class="payment-method-detail">USD-bankrekening. Mail me op <a href="mailto:vanhassel1988@gmail.com">vanhassel1988@gmail.com</a> voor de gegevens.</div>
+            <div class="payment-method-detail">USD-bankrekening.</div>
           </div>
 
                 </div>
