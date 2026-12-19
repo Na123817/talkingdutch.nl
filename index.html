@@ -3437,6 +3437,11 @@ html body nav .nav-logo, html body nav .nav-logo:hover, html body nav .nav-logo:
   html body nav > a#tab-contact.active:not(:hover) { background: transparent !important; }
   html body nav > a#tab-contact { padding-left: 0.8rem !important; padding-right: 0.8rem !important; text-align: center; justify-content: center; }
 }
+/* Tabs final states: idle = symbol orange; hover = light orange with glow; clicked = title orange with glow kept (Contact: no glow) */
+html body nav > a[id^="tab-"] { color: #e87722 !important; -webkit-text-fill-color: #e87722 !important; transition: color .3s ease, background-color .3s ease, text-shadow .3s ease; }
+html body nav > a[id^="tab-"].active { color: #FFA24D !important; -webkit-text-fill-color: #FFA24D !important; }
+html body nav > a[id^="tab-"]:hover { color: #FFB366 !important; -webkit-text-fill-color: #FFB366 !important; text-shadow: 0 0 12px rgba(232,119,34,0.7), 0 0 3px #0a0603 !important; background: rgba(232,119,34,0.14) !important; }
+html body nav > a#tab-contact.active:not(:hover) { background: transparent !important; }
 </style>
 </head>
 <body>
