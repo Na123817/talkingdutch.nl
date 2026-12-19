@@ -3450,6 +3450,8 @@ html body nav > a#tab-contact.active:not(:hover) { background: transparent !impo
 html body .page-title .orange-part { color: #e87722 !important; -webkit-text-fill-color: #e87722 !important; }
 html body .footer-col-heading::after { display: none !important; }
 html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; padding: 0.3rem 0.9rem !important; text-shadow: 0 0 18px rgba(232,119,34,0.85), 0 0 8px rgba(232,119,34,0.6), 0 0 3px #0a0603 !important; }
+/* Page headings hidden on every screen size: the subtext line stays under each page photo */
+html body .page:not(#home) .page-title[id] { display: none !important; visibility: hidden !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
 </style>
 </head>
 <body>
@@ -3533,7 +3535,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
 <div class="page" id="courseware">
   <div class="content">
     <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="courseware-bg-bikepath-v2-m.webp"><img src="courseware-bg-bikepath-v2.webp" alt="Ouder en kind mountainbiken door de Nederlandse duinen" loading="lazy" decoding="async"></picture></figure>
-    <div class="page-head"><div class="page-title" id="coursewareTitle"></div>
+    <div class="page-head"><div class="page-title" id="coursewareTitle"></div><p class="page-sub">Cursus Nederlands? Alle courseware inbegrepen, van A1 tot C2</p>
     </div>
     
     <div class="home-section-label cw-kicker">Wat je krijgt</div>
@@ -3552,7 +3554,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
   <!-- PACKAGES SECTION -->
   <div class="services-wrap">
     <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="packages-bg-cheeseboard-v2-m.webp"><img src="packages-bg-cheeseboard-v2.webp" alt="Hollandse kazen op een houten plank bij het raam van een boerderij" loading="lazy" decoding="async"></picture></figure>
-    <div class="page-head"><div class="page-title" id="servicesTitle"></div>
+    <div class="page-head"><div class="page-title" id="servicesTitle"></div><p class="page-sub">Cursussen voor inburgering, studeren of reizen, gem. €20 p/uur</p>
     </div>
     
     <div class="pkg-intro">
@@ -4179,7 +4181,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
   <div class="page-hero">
     <div class="page-hero-inner">
       <div class="pt-label" style="display:none">Curriculum</div>
-      <div class="page-title" id="syllabusTitle"></div>
+      <div class="page-title" id="syllabusTitle"></div><p class="page-sub">Wat je leert per niveau, van A1 tot C2</p>
         </div>
   </div>
   <div class="page-content">
@@ -4730,7 +4732,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
 <div class="page" id="faq">
   <div class="content">
     <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="faq-bg-library-m.webp"><img src="faq-bg-library.webp" alt="Lachende student leert Nederlands op een laptop in een kantoor bij avond" loading="lazy" decoding="async"></picture></figure>
-    <div class="page-head"><div class="page-title" id="faqTitle"></div>
+    <div class="page-head"><div class="page-title" id="faqTitle"></div><p class="page-sub">Vragen omtrent lessen, niveaus, examens en betalen</p>
     </div>
     
     <div class="orange-panel">
@@ -5331,7 +5333,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
 <div class="page" id="about">
   <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="about-bg-canalhouse-v7-m.webp"><img src="about-bg-canalhouse-v7.webp" alt="Rietgedekt huis met bloementuin en bootjes aan een gracht in Giethoorn" loading="lazy" decoding="async"></picture></figure>
   <div class="content" style="max-width:860px;">
-    <div class="page-head"><div class="page-title" id="aboutTitle"></div>
+    <div class="page-head"><div class="page-title" id="aboutTitle"></div><p class="page-sub">Je docent, de Nederlandse taal en de cultuur erachter</p>
     </div>
     
 
@@ -5468,7 +5470,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
   <div class="page-hero">
     <div class="page-hero-inner">
       <div class="pt-label" style="display:none">Inzichten</div>
-      <div class="page-title" id="blogTitle"></div>
+      <div class="page-title" id="blogTitle"></div><p class="page-sub">Tips, mythes en advies om sneller Nederlands te leren</p>
         </div>
   </div>
   <div class="page-content">
@@ -5708,7 +5710,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
 <div class="page" id="contact">
   <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="contact-bg-tulips-v3-m.webp"><img src="contact-bg-tulips-v4.webp" alt="Gezin wandelt door een kleurrijk tulpenveld" loading="lazy" decoding="async"></picture></figure>
   <div class="contact-page">
-    <div class="page-head"><div class="page-title" id="contactTitle"></div>
+    <div class="page-head"><div class="page-title" id="contactTitle"></div><p class="page-sub">Boek een les of pakket en bekijk hoe je kunt betalen</p>
     </div>
     <div class="booking-section">
     <div class="booking-inner">
