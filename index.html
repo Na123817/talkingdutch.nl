@@ -3433,7 +3433,9 @@ html body nav .nav-logo, html body nav .nav-logo:hover, html body nav .nav-logo:
 /* Tabs: one symmetric hover pill for every tab, Contact included */
 @media (min-width: 1101px) {
   html body nav > a[id^="tab-"] { display: inline-flex !important; align-items: center; box-sizing: border-box; height: 40px; padding: 0 0.8rem !important; line-height: 1 !important; border-radius: 999px !important; }
-  html body nav > a[id^="tab-"]:hover, html body nav > a[id^="tab-"].active { background: rgba(232,119,34,0.14) !important; }
+  html body nav > a[id^="tab-"]:hover { background: rgba(232,119,34,0.14) !important; }
+  html body nav > a[id^="tab-"].active:not(:hover) { background: transparent !important; }
+  html body nav > a#tab-contact { padding-left: 0.8rem !important; padding-right: 0.8rem !important; text-align: center; justify-content: center; }
 }
 </style>
 </head>
@@ -6343,10 +6345,10 @@ window.addEventListener('load', function () {
     var gap = parseFloat(getComputedStyle(nav).columnGap) || 0;
     var texts = t.map(function (a) { var r = document.createRange(); r.selectNodeContents(a); return r.getBoundingClientRect().width; });
     var sum = texts.reduce(function (x, y) { return x + y; }, 0);
-    var g = (span - sum - gap * (t.length - 1)) / (t.length - 1);
+    var g = (span - sum - gap * (t.length - 1)) / t.length;
     if (g < 8) return;
     t.forEach(function (a, i) {
-      var padL = i === 0 ? 0 : g / 2, padR = i === t.length - 1 ? 0 : g / 2;
+      var padL = g / 2, padR = g / 2;
       var w = texts[i] + padL + padR;
       ['width','min-width','max-width'].forEach(function (k) { a.style.setProperty(k, w + 'px', 'important'); });
       a.style.setProperty('padding-left', padL + 'px', 'important'); a.style.setProperty('padding-right', padR + 'px', 'important');
