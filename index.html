@@ -3435,6 +3435,10 @@ html body nav .nav-logo, html body nav .nav-logo:hover, html body nav .nav-logo:
   html body nav > a[id^="tab-"] { display: inline-flex !important; align-items: center; box-sizing: border-box; height: 40px; padding: 0 0.8rem !important; line-height: 1 !important; border-radius: 999px !important; }
   html body nav > a[id^="tab-"]:hover, html body nav > a[id^="tab-"].active { background: rgba(232,119,34,0.14) !important; }
   html body nav > a#tab-contact.active:not(:hover) { background: transparent !important; }
+/* Page titles: orange of the idle tabs; footer headings: no underline; TD logo: bigger glow on hover */
+html body .page-title .orange-part { color: #e87722 !important; -webkit-text-fill-color: #e87722 !important; }
+html body .footer-col-heading::after { display: none !important; }
+html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; padding: 0.3rem 0.9rem !important; text-shadow: 0 0 18px rgba(232,119,34,0.85), 0 0 8px rgba(232,119,34,0.6), 0 0 3px #0a0603 !important; }
   html body nav > a#tab-contact { padding-left: 0.8rem !important; padding-right: 0.8rem !important; text-align: center; justify-content: center; }
 }
 /* Tabs final states: idle = symbol orange; hover = light orange with glow; clicked = title orange with glow kept (Contact: no glow) */
@@ -3442,6 +3446,10 @@ html body nav > a[id^="tab-"] { color: #e87722 !important; -webkit-text-fill-col
 html body nav > a[id^="tab-"].active { color: #FFA24D !important; -webkit-text-fill-color: #FFA24D !important; }
 html body nav > a[id^="tab-"]:hover { color: #FFB366 !important; -webkit-text-fill-color: #FFB366 !important; text-shadow: 0 0 12px rgba(232,119,34,0.7), 0 0 3px #0a0603 !important; background: rgba(232,119,34,0.14) !important; }
 html body nav > a#tab-contact.active:not(:hover) { background: transparent !important; }
+/* Page titles: orange of the idle tabs; footer headings: no underline; TD logo: bigger glow on hover */
+html body .page-title .orange-part { color: #e87722 !important; -webkit-text-fill-color: #e87722 !important; }
+html body .footer-col-heading::after { display: none !important; }
+html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; padding: 0.3rem 0.9rem !important; text-shadow: 0 0 18px rgba(232,119,34,0.85), 0 0 8px rgba(232,119,34,0.6), 0 0 3px #0a0603 !important; }
 </style>
 </head>
 <body>
@@ -3526,7 +3534,7 @@ html body nav > a#tab-contact.active:not(:hover) { background: transparent !impo
   <div class="content">
     <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="courseware-bg-bikepath-v2-m.webp"><img src="courseware-bg-bikepath-v2.webp" alt="Ouder en kind mountainbiken door de Nederlandse duinen" loading="lazy" decoding="async"></picture></figure>
     <div class="page-head"><div class="page-title" id="coursewareTitle"></div>
-    <p class="page-sub">Cursus Nederlands? Alle courseware inbegrepen, van A1 tot C2</p></div>
+    </div>
     
     <div class="home-section-label cw-kicker">Wat je krijgt</div>
     <h2 class="home-section-title sec-title">Alles wat je nodig hebt</h2>
@@ -3545,7 +3553,7 @@ html body nav > a#tab-contact.active:not(:hover) { background: transparent !impo
   <div class="services-wrap">
     <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="packages-bg-cheeseboard-v2-m.webp"><img src="packages-bg-cheeseboard-v2.webp" alt="Hollandse kazen op een houten plank bij het raam van een boerderij" loading="lazy" decoding="async"></picture></figure>
     <div class="page-head"><div class="page-title" id="servicesTitle"></div>
-    <p class="page-sub">Cursussen voor inburgering, studeren of reizen, gem. €20 p/uur</p></div>
+    </div>
     
     <div class="pkg-intro">
       <div class="home-section-label">Tarieven</div>
@@ -4172,8 +4180,7 @@ html body nav > a#tab-contact.active:not(:hover) { background: transparent !impo
     <div class="page-hero-inner">
       <div class="pt-label" style="display:none">Curriculum</div>
       <div class="page-title" id="syllabusTitle"></div>
-    <p class="page-sub">Wat je leert per niveau, van A1 tot C2</p>
-    </div>
+        </div>
   </div>
   <div class="page-content">
     
@@ -4724,7 +4731,7 @@ html body nav > a#tab-contact.active:not(:hover) { background: transparent !impo
   <div class="content">
     <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="faq-bg-library-m.webp"><img src="faq-bg-library.webp" alt="Lachende student leert Nederlands op een laptop in een kantoor bij avond" loading="lazy" decoding="async"></picture></figure>
     <div class="page-head"><div class="page-title" id="faqTitle"></div>
-    <p class="page-sub">Vragen omtrent lessen, niveaus, examens en betalen</p></div>
+    </div>
     
     <div class="orange-panel">
     <div class="faq-item">
@@ -5325,7 +5332,7 @@ html body nav > a#tab-contact.active:not(:hover) { background: transparent !impo
   <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="about-bg-canalhouse-v7-m.webp"><img src="about-bg-canalhouse-v7.webp" alt="Rietgedekt huis met bloementuin en bootjes aan een gracht in Giethoorn" loading="lazy" decoding="async"></picture></figure>
   <div class="content" style="max-width:860px;">
     <div class="page-head"><div class="page-title" id="aboutTitle"></div>
-    <p class="page-sub">Je docent, de Nederlandse taal en de cultuur erachter</p></div>
+    </div>
     
 
     <!-- Intro block -->
@@ -5462,8 +5469,7 @@ html body nav > a#tab-contact.active:not(:hover) { background: transparent !impo
     <div class="page-hero-inner">
       <div class="pt-label" style="display:none">Inzichten</div>
       <div class="page-title" id="blogTitle"></div>
-    <p class="page-sub">Tips, mythes en advies om sneller Nederlands te leren</p>
-    </div>
+        </div>
   </div>
   <div class="page-content">
     
@@ -5703,7 +5709,7 @@ html body nav > a#tab-contact.active:not(:hover) { background: transparent !impo
   <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="contact-bg-tulips-v3-m.webp"><img src="contact-bg-tulips-v4.webp" alt="Gezin wandelt door een kleurrijk tulpenveld" loading="lazy" decoding="async"></picture></figure>
   <div class="contact-page">
     <div class="page-head"><div class="page-title" id="contactTitle"></div>
-    <p class="page-sub">Boek een les of pakket en bekijk hoe je kunt betalen</p></div>
+    </div>
     <div class="booking-section">
     <div class="booking-inner">
       <div class="home-section-label">Aan de slag</div>
