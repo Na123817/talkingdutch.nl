@@ -3430,6 +3430,11 @@ html body .nr-pill.nr-pay { white-space: nowrap; margin-right: 0.4rem; }
 
 /* TD logo: same orange as the tabs in every state */
 html body nav .nav-logo, html body nav .nav-logo:hover, html body nav .nav-logo:active, html body nav:has(> a#tab-home.active) .nav-logo { color: #FFA24D !important; -webkit-text-fill-color: #FFA24D !important; }
+/* Tabs: one symmetric hover pill for every tab, Contact included */
+@media (min-width: 1101px) {
+  html body nav > a[id^="tab-"] { display: inline-flex !important; align-items: center; box-sizing: border-box; height: 40px; padding: 0 0.8rem !important; line-height: 1 !important; border-radius: 999px !important; }
+  html body nav > a[id^="tab-"]:hover, html body nav > a[id^="tab-"].active { background: rgba(232,119,34,0.14) !important; }
+}
 </style>
 </head>
 <body>
