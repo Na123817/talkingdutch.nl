@@ -1557,6 +1557,8 @@
   html body #about.page.page:not(#zz):not(#zy) .about-approach-card .gflip-back.gflip-back { background: #000 !important; border: 1px solid #000 !important; border-top: 2px solid #000 !important; box-shadow: none !important; }
   /* Packages: wider plan boxes so the text fits without scrolling */
   html body #services.page.page .pricing-wrap { max-width: 1240px !important; }
+  /* Homepage: Who it's for cards in a 2 x 2 grid on desktop */
+  @media (min-width: 801px) { html body #home.page.page .aud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; max-width: 960px; margin-left: auto; margin-right: auto; } }
   /* Lower the homepage photo so the top of the head stays in frame */
   html body #home.page .page-photo img { object-position: center 0% !important; }
   /* Nav tabs: larger text with a dark outline so names read over bright photos */
