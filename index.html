@@ -4100,69 +4100,70 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
     </div>
 
     <div class="price-table-wrap">
-      <div class="price-table-title">Volledig overzicht</div>
+      <style>.price-table tr.pt-clickable{cursor:pointer;transition:background .2s}.price-table tr.pt-clickable:hover,.price-table tr.pt-clickable:focus-visible{background:rgba(232,119,34,.14);outline:none}</style>
+    <div class="price-table-title">Volledig overzicht</div>
       <table class="price-table">
         <thead>
           <tr><th>Pakket</th><th>Totaalprijs</th><th>Per uur</th><th>Lessen</th><th>Looptijd</th></tr>
         </thead>
         <tbody>
-          <tr>
+          <tr class="pt-clickable" onclick="bookTrial()" tabindex="0">
             <td data-label="Pakket" class="pt-pkg">Proefles</td>
             <td data-label="Totaalprijs" class="pt-price">€12</td>
             <td data-label="Per uur">€24</td>
             <td data-label="Lessen">30 minuten (1 les)</td>
             <td data-label="Looptijd">Eenmalig om te starten</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('1 Uur - €25')" tabindex="0">
             <td data-label="Pakket" class="pt-pkg">1 uur</td>
             <td data-label="Totaalprijs" class="pt-price">€25</td>
             <td data-label="Per uur">€25</td>
             <td data-label="Lessen">60 minuten (1 les)</td>
             <td data-label="Looptijd">Binnen 30 dagen</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('4 Uur - €96')" tabindex="0">
             <td data-label="Pakket" class="pt-pkg">4 uur</td>
             <td data-label="Totaalprijs" class="pt-price">€96</td>
             <td data-label="Per uur">€24</td>
             <td data-label="Lessen">240 minuten (4 lessen)</td>
             <td data-label="Looptijd">Binnen 45 dagen</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('8 Uur - €184')" tabindex="0">
             <td data-label="Pakket" class="pt-pkg">8 uur</td>
             <td data-label="Totaalprijs" class="pt-price">€184</td>
             <td data-label="Per uur">€23</td>
             <td data-label="Lessen">480 minuten (8 lessen)</td>
             <td data-label="Looptijd">Binnen 60 dagen</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('12 Uur - €270')" tabindex="0">
             <td data-label="Pakket" class="pt-pkg">12 uur</td>
             <td data-label="Totaalprijs" class="pt-price">€270</td>
             <td data-label="Per uur">€22,50</td>
             <td data-label="Lessen">720 minuten (12 lessen)</td>
             <td data-label="Looptijd">Binnen 90 dagen</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('20 Uur - €440')" tabindex="0">
             <td data-label="Pakket" class="pt-pkg">20 uur</td>
             <td data-label="Totaalprijs" class="pt-price">€440</td>
             <td data-label="Per uur">€22</td>
             <td data-label="Lessen">1200 minuten (20 lessen)</td>
             <td data-label="Looptijd">Ongeveer 10 weken</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('50 Uur - €1.050')" tabindex="0">
             <td data-label="Pakket" class="pt-pkg">50 uur (A1 → A2)</td>
             <td data-label="Totaalprijs" class="pt-price">€1.050</td>
             <td data-label="Per uur">€21</td>
             <td data-label="Lessen">3000 minuten (50 lessen)</td>
             <td data-label="Looptijd">Ongeveer 6 maanden</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('100 Uur - €1.900')" tabindex="0">
             <td data-label="Pakket" class="pt-pkg">100 uur (één stap op B-niveau)</td>
             <td data-label="Totaalprijs" class="pt-price">€1.900</td>
             <td data-label="Per uur">€19</td>
             <td data-label="Lessen">6000 minuten (100 lessen)</td>
             <td data-label="Looptijd">Ongeveer 8 maanden</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('150 Uur - €2.625')" tabindex="0">
             <td data-label="Pakket" class="pt-pkg">150 uur (C1 → C2)</td>
             <td data-label="Totaalprijs" class="pt-price">€2.625</td>
             <td data-label="Per uur">€17,50</td>
