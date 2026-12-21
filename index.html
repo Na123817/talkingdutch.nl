@@ -1351,6 +1351,8 @@
   html body nav > a#tab-home { display: none !important; }
   /* Syllabus & About: photo aligned to its top so the church tip / roof sit just under the tabs */
   html body #syllabus.page .page-photo img, html body #about.page .page-photo img { object-position: center 0% !important; }
+  /* About (desktop): show the lower part of the photo so the grass is visible */
+  @media (min-width: 641px) { html body #about.page .page-photo img { top: -50% !important; height: 150% !important; } }
   /* FAQ: same student photo and look as Courseware */
   html body #faq.page .page-photo img { object-position: center 0% !important; filter: none !important; }
   html body #faq.page .page-photo::after { background: linear-gradient(180deg, rgba(10,6,3,0.45) 0, rgba(10,6,3,0) 140px), radial-gradient(ellipse 42% 22% at 50% 50%, rgba(10,6,3,0.42), rgba(10,6,3,0) 100%) !important; }
