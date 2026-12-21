@@ -1507,7 +1507,8 @@
   @keyframes tdDriftLeftToRight { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
   @keyframes tdInFaq     { 0% { scale: 1.12; translate: 0 0; } 20% { translate: 0 -4%; } 45% { translate: 0 4%; } 70% { translate: 0 -4%; } 100% { scale: 1.12; translate: 0 0; } }
   @keyframes tdInBlog    { from { rotate: -4deg; scale: 1.3; filter: blur(8px); } to { rotate: 0deg; scale: 1; filter: blur(0); } }
-  @keyframes tdInBlogMirror { from { rotate: 4deg; scale: 1.3; filter: blur(8px); } to { rotate: 0deg; scale: 1; filter: blur(0); } }
+  @keyframes tdBlogSway { 0% { translate: -3% 0; scale: 1.1; } 50% { translate: 3% 0; scale: 1.1; } 100% { translate: -3% 0; scale: 1.1; } }
+  @keyframes tdContactBob { 0% { translate: 0 -3%; scale: 1.1; } 50% { translate: 0 3%; scale: 1.1; } 100% { translate: 0 -3%; scale: 1.1; } }
   @keyframes tdInContact { from { filter: brightness(0); } to { filter: brightness(1); } }
   html body .page figure.page-photo > picture.td-enter { animation: 4.4s cubic-bezier(.2,.7,.2,1) both; }
   html body #home        figure.page-photo > picture.td-enter { animation-name: tdInHome; }
@@ -1516,8 +1517,8 @@
   html body #services    figure.page-photo > picture.td-enter { animation: tdInPack 4.4s cubic-bezier(.2,.7,.2,1) both, tdDriftLeftToRight 16s ease-in-out 4.4s both; }
   html body #syllabus    figure.page-photo > picture.td-enter { animation: tdInSyl 4.4s cubic-bezier(.2,.7,.2,1) both, tdDriftRightToLeft 16s ease-in-out 4.4s both; }
   html body #faq         figure.page-photo > picture.td-enter { animation-name: tdInBlog; }
-  html body #blog        figure.page-photo > picture.td-enter { animation-name: tdInBlogMirror; }
-  html body #contact     figure.page-photo > picture.td-enter { animation-name: tdInContact; animation-duration: 6s; animation-timing-function: ease-in-out; }
+  html body #blog        figure.page-photo > picture.td-enter { animation: tdBlogSway 8s ease-in-out 2 both; }
+  html body #contact     figure.page-photo > picture.td-enter { animation: tdContactBob 8s ease-in-out 2 both; }
   @media (prefers-reduced-motion: reduce) { html body .page figure.page-photo > picture.td-enter { animation: none !important; } }
   html body a.aud-card { text-decoration: none; color: inherit; display: flex; }
   /* Page reorganisation */
