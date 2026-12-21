@@ -1547,6 +1547,8 @@
   @media (min-width: 1200px) { html body :is(#courseware, #about, #contact).page .page-sub { position: relative !important; left: 50% !important; translate: -50% 0 !important; width: max-content !important; min-width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; text-align: center !important; } }
   /* Nudge the courseware and about subtext to the right on desktop */
   @media (min-width: 1200px) { html body #about.page .page-sub { translate: calc(-50% + 70px) 0 !important; } }
+  /* Homepage title: one line on desktop, in cream rather than orange */
+  @media (min-width: 768px) { html body #home #heroTitle #heroLine1 { white-space: nowrap !important; color: #F3E7D3 !important; -webkit-text-fill-color: #F3E7D3 !important; } }
   /* Lower the homepage photo so the top of the head stays in frame */
   html body #home.page .page-photo img { object-position: center 0% !important; }
   /* Nav tabs: larger text with a dark outline so names read over bright photos */
@@ -3498,8 +3500,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
     <div class="hero-inner">
 
       <div class="hero-text">
-        <h1 class="hero-title" id="heroTitle" style="margin:0;"><span id="heroLine1" style="display:block;min-height:1.2em;">Privé Nederlands-meetings online met een Talking Dutch!</span></h1>
-        <p class="hero-sub" style="margin:1rem auto 0;max-width:560px;font-size:1.05rem;line-height:1.6;color:#F0DCB8;text-align:center;">Online privélessen Nederlands met een moedertaaldocent</p>
+        <h1 class="hero-title" id="heroTitle" style="margin:0;"><span id="heroLine1" style="display:block;min-height:1.2em;">Privé Nederlandse lessen online met een native docent</span></h1>
       </div>
     </div>
   </div>
@@ -5146,7 +5147,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
   const titleEl   = document.getElementById('heroTyped');
   let heroGen = 0;
 
-  const HERO_L1 = 'Privé Nederlands-meetings online met een Talking Dutch!';
+  const HERO_L1 = 'Privé Nederlandse lessen online met een native docent';
   const line1El = document.getElementById('heroLine1');
   function startHeroTyping() {
     if (!line1El) return;
