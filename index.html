@@ -1545,6 +1545,8 @@
   @media (min-width: 1200px) { html body #courseware .page-sub, html body #contact .page-sub { width: max-content !important; left: 0 !important; translate: none !important; margin-left: auto !important; margin-right: auto !important; } }
   /* Centre the subtext on courseware, about and contact (desktop) */
   @media (min-width: 1200px) { html body :is(#courseware, #about, #contact).page .page-sub { position: relative !important; left: 50% !important; translate: -50% 0 !important; width: max-content !important; min-width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; text-align: center !important; } }
+  /* Nudge the courseware and about subtext to the right on desktop */
+  @media (min-width: 1200px) { html body :is(#courseware, #about).page .page-sub { translate: calc(-50% + 70px) 0 !important; } }
   /* Lower the homepage photo so the top of the head stays in frame */
   html body #home.page .page-photo img { object-position: center 0% !important; }
   /* Nav tabs: larger text with a dark outline so names read over bright photos */
