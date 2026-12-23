@@ -108,5 +108,57 @@ footer a{margin:0 .6rem}
   <p>Online Nederlands praten? Oefen privé met een moedertaalspreker.</p>
   <p><a href="./">Home</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a><a href="index.html#privacy">Privacy</a><a href="index.html#terms">Voorwaarden</a><a href="https://talkingdutch.com/dutch-civic-integration-nt2.html" hreflang="en">English</a></p>
 </footer>
+<style>
+/* Paragraphs set as even blocks */
+.td-block { box-sizing: border-box; hyphens: manual; margin-left: auto !important; margin-right: auto !important; }
+.td-block.td-multi { text-align: justify !important; text-align-last: center !important; }
+.td-block.td-multi.td-full { text-align-last: justify !important; }
+.td-block:not(.td-multi) { text-align: center !important; }
+</style>
+<script>
+/* Paragraphs that share a parent get the same width: the narrowest that keeps their line count */
+(function () {
+  var groups = new Map();
+  document.querySelectorAll('.lead, .facts p').forEach(function (p) {
+    p.classList.add('td-block');
+    if (!groups.has(p.parentElement)) groups.set(p.parentElement, []);
+    groups.get(p.parentElement).push(p);
+  });
+  function lines(p) {
+    var c = getComputedStyle(p);
+    return Math.round((p.offsetHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom)) / (parseFloat(c.lineHeight) || parseFloat(c.fontSize) * 1.4));
+  }
+  /* stretch the last line only when it is already nearly full, to avoid wide gaps */
+  function lastFill(p) {
+    var range = document.createRange();
+    range.selectNodeContents(p);
+    var rects = Array.prototype.slice.call(range.getClientRects()).filter(function (r) { return r.width; });
+    var bottom = Math.max.apply(null, rects.map(function (r) { return r.bottom; }));
+    var line = rects.filter(function (r) { return r.bottom > bottom - 6; });
+    var c = getComputedStyle(p);
+    return (Math.max.apply(null, line.map(function (r) { return r.right; })) - Math.min.apply(null, line.map(function (r) { return r.left; }))) /
+      (p.getBoundingClientRect().width - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight));
+  }
+  function fit(ps) {
+    var width = 0, max = 0;
+    ps.forEach(function (p) { p.style.width = ''; p.classList.remove('td-multi', 'td-full'); });
+    ps.forEach(function (p) { max = Math.max(max, p.offsetWidth); });
+    if (!max) return;
+    ps.forEach(function (p) {
+      p.style.width = max + 'px';
+      if (lines(p) < 2) return;
+      var h = p.offsetHeight, lo = max / 2, hi = max;
+      while (hi - lo > 1) { var mid = (lo + hi) / 2; p.style.width = mid + 'px'; if (p.offsetHeight > h) lo = mid; else hi = mid; }
+      width = Math.max(width, Math.ceil(hi));
+    });
+    ps.forEach(function (p) { p.style.width = (width || max) + 'px'; p.classList.toggle('td-multi', lines(p) > 1); if (p.classList.contains('td-multi')) p.classList.toggle('td-full', lastFill(p) > 0.82); });
+  }
+  groups.forEach(function (ps, box) {
+    var last = 0;
+    new ResizeObserver(function () { if (box.clientWidth !== last) { last = box.clientWidth; fit(ps); } }).observe(box);
+    if (document.fonts) document.fonts.ready.then(function () { fit(ps); });
+  });
+})();
+</script>
 </body>
 </html>
