@@ -41,4 +41,36 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://talkingdutch.nl/misvattingen-nederlands-leren.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talkingdutch.com/dutch-learning-myths.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://talkingdutch.nl/misvattingen-nederlands-leren.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkingdutch.com/dutch-learning-myths.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://talkingdutch.nl/hoe-lang-nederlands-leren.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talkingdutch.com/how-long-to-learn-dutch.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://talkingdutch.nl/hoe-lang-nederlands-leren.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkingdutch.com/how-long-to-learn-dutch.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://talkingdutch.nl/tips-nederlands-leren.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talkingdutch.com/learning-dutch-dos-and-donts.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://talkingdutch.nl/tips-nederlands-leren.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkingdutch.com/learning-dutch-dos-and-donts.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://talkingdutch.nl/online-nederlands-leren.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talkingdutch.com/learn-dutch-online.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://talkingdutch.nl/online-nederlands-leren.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkingdutch.com/learn-dutch-online.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
