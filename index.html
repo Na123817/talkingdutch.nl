@@ -6142,6 +6142,7 @@ f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&d
 <script>
 // Warm the cache: once the page has loaded, quietly fetch every other page's photo so tab switches are instant
 window.addEventListener('load', function () {
+  if (window.matchMedia('(max-width: 1024px)').matches) return; /* phones and tablets load photos only when a tab is opened */
   var order = ['contact', 'services', 'syllabus', 'faq', 'blog', 'about', 'courseware'];
   var i = 0;
   function next() {
