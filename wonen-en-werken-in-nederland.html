@@ -111,12 +111,12 @@ footer a{margin:0 .6rem}
 <style>
 /* Paragraphs set as even blocks */
 .td-block { box-sizing: border-box; hyphens: manual; margin-left: auto !important; margin-right: auto !important; }
-.td-block.td-multi { text-align: justify !important; text-align-last: center !important; }
-.td-block.td-multi.td-full { text-align-last: justify !important; }
+html body .td-block.td-multi:not(#_):not(#_) { text-align: justify !important; text-align-last: center !important; }
+html body .td-block.td-multi:not(#_):not(#_).td-full { text-align-last: justify !important; }
 .td-block:not(.td-multi) { text-align: center !important; }
 </style>
 <script>
-/* Paragraphs that share a parent get the same width: the narrowest that keeps their line count */
+/* Paragraphs that share a parent get the same width */
 (function () {
   var groups = new Map();
   document.querySelectorAll('.lead, .facts p').forEach(function (p) {
@@ -139,19 +139,39 @@ footer a{margin:0 .6rem}
     return (Math.max.apply(null, line.map(function (r) { return r.right; })) - Math.min.apply(null, line.map(function (r) { return r.left; }))) /
       (p.getBoundingClientRect().width - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight));
   }
+  /* Choose the widest width whose last lines come out (nearly) full, so every line has the same length */
   function fit(ps) {
-    var width = 0, max = 0;
-    ps.forEach(function (p) { p.style.width = ''; p.classList.remove('td-multi', 'td-full'); });
+    var max = 0;
+    ps.forEach(function (p) { p.style.width = ''; p.style.letterSpacing = ''; p.classList.remove('td-multi', 'td-full'); });
     ps.forEach(function (p) { max = Math.max(max, p.offsetWidth); });
     if (!max) return;
+    function set(w) { ps.forEach(function (p) { p.style.setProperty('width', w + 'px', 'important'); }); }
+    set(max);
+    var base = ps.map(lines), best = max, bestScore = -1;
+    for (var w = max; w >= max * 0.55; w -= 1) {
+      set(w);
+      var n = ps.map(lines);
+      if (n.some(function (v, i) { return v > base[i] + 1; })) break;
+      var score = Math.min.apply(null, ps.map(function (p, i) { return n[i] > 1 ? lastFill(p) : 1; }));
+      score = Math.min(score, 0.93);
+      if (score > bestScore) { bestScore = score; best = w; }
+      if (bestScore >= 0.93) break;
+    }
+    set(best);
+    /* if a last line is still short, open or tighten the letter spacing very slightly until it fills */
     ps.forEach(function (p) {
-      p.style.width = max + 'px';
-      if (lines(p) < 2) return;
-      var h = p.offsetHeight, lo = max / 2, hi = max;
-      while (hi - lo > 1) { var mid = (lo + hi) / 2; p.style.width = mid + 'px'; if (p.offsetHeight > h) lo = mid; else hi = mid; }
-      width = Math.max(width, Math.ceil(hi));
+      var n = lines(p);
+      if (n < 2 || lastFill(p) >= 0.93) return;
+      var normal = parseFloat(getComputedStyle(p).letterSpacing) || 0;
+      for (var i = 1; i <= 60; i++) {
+        var d = (i % 2 ? Math.ceil(i / 2) : -i / 2) * 0.02;
+        if (d < -0.3) continue;
+        p.style.setProperty('letter-spacing', (normal + d) + 'px', 'important');
+        if (lines(p) <= n + 1 && lastFill(p) >= 0.93) return;
+      }
+      p.style.letterSpacing = '';
     });
-    ps.forEach(function (p) { p.style.width = (width || max) + 'px'; p.classList.toggle('td-multi', lines(p) > 1); if (p.classList.contains('td-multi')) p.classList.toggle('td-full', lastFill(p) > 0.82); });
+    ps.forEach(function (p) { p.classList.toggle('td-multi', lines(p) > 1); if (p.classList.contains('td-multi')) p.classList.toggle('td-full', lastFill(p) > 0.82); });
   }
   groups.forEach(function (ps, box) {
     var last = 0;

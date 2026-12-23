@@ -5394,9 +5394,9 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
     <!-- Intro block -->
     <div class="orange-panel" style="margin-bottom:2rem;">
 
-      <p style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;margin-bottom:1rem;">Ik ben Jonathan van Hassel, Nederlander van geboorte. Ik woon en werk al jaren in het buitenland, dus ik weet hoe het voelt om je te redden in een taal die niet de jouwe is. Dat merk je in mijn lessen.</p>
-      <p style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;margin-bottom:1rem;">Ik spreek Nederlands, Engels, Spaans en Portugees, dus ik kan dingen uitleggen in een taal die je al kent. Of je nu beginner bent of je voorbereidt op een examen: de lessen volgen jouw tempo, jouw doelen en jouw agenda.</p>
-      <p style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;margin-bottom:2.5rem;">Ik ben Talking Dutch begonnen om goede, persoonlijke lessen Nederlands voor iedereen bereikbaar te maken, waar je ook woont. Je krijgt een duidelijk plan, een persoonlijke lesopbouw en een docent die betrokken is bij je vooruitgang.</p>
+      <p style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;margin-bottom:1rem;">Ik ben Jonathan van Hassel, Nederlander van geboorte. Ik woon en werk al negen jaar in het buitenland, dus ik weet hoe het voelt om je te redden in een taal die niet de jouwe is. Dat merk je in mijn lessen.</p>
+      <p style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;margin-bottom:1rem;">Ik spreek Nederlands en Engels, en op dit moment leer ik Mandarijn. In vloeiend Engels kan ik dingen helder uitleggen. Of je nu beginner bent of je voorbereidt op een examen: de cursus volgt jouw tempo, doelen en agenda.</p>
+      <p style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;margin-bottom:2.5rem;">Je krijgt een gestructureerd plan, online boeken en een docent die betrokken is bij je vooruitgang.</p>
 
     </div>
 
@@ -5776,7 +5776,7 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
             <div class="booking-cal-wrap">
         <div class="booking-cal-header">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          <span>Boeken via Google Calendar</span>
+          <a href="https://calendar.app.google/Eb8rb3LDXMv6cLwA6" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:4px;"><span>Boeken via Google Calendar</span></a>
         </div>
         <p class="booking-freeline">Voordat je je eerste pakket bij Talking Dutch boekt, beginnen we met een proefles van 30 minuten voor €12. We bespreken je doelen, bepalen je niveau en spreken een tempo af. Op basis daarvan maak ik een persoonlijk plan. Boeken gaat in drie stappen:</p>
         <div class="booking-steps">
@@ -6558,15 +6558,15 @@ $('tdAuthLogout').addEventListener('click', async () => { if (await ready()) fb.
 <style>
 /* Paragraphs set as even blocks */
 .td-block { box-sizing: border-box; hyphens: manual; margin-left: auto !important; margin-right: auto !important; }
-.td-block.td-multi { text-align: justify !important; text-align-last: center !important; }
-.td-block.td-multi.td-full { text-align-last: justify !important; }
+html body .td-block.td-multi:not(#_):not(#_) { text-align: justify !important; text-align-last: center !important; }
+html body .td-block.td-multi:not(#_):not(#_).td-full { text-align-last: justify !important; }
 .td-block:not(.td-multi) { text-align: center !important; }
 </style>
 <script>
-/* Paragraphs that share a parent get the same width: the narrowest that keeps their line count */
+/* Paragraphs that share a parent get the same width */
 (function () {
   var groups = new Map();
-  document.querySelectorAll('#home .culture-p, #about .orange-panel p, #services .pkg-intro p, #services .services-intro, #services .pricing-wrap > p, #services .cw-merged p, #faq .faq-aside p, #blog .blog-outro p').forEach(function (p) {
+  document.querySelectorAll('#home .culture-p, #about .orange-panel p, #services .pkg-intro p, #services .services-intro, #services .pricing-wrap > p, #services .cw-merged p, #faq .faq-aside p, #blog .blog-outro p, #contact .booking-freeline').forEach(function (p) {
     p.classList.add('td-block');
     if (!groups.has(p.parentElement)) groups.set(p.parentElement, []);
     groups.get(p.parentElement).push(p);
@@ -6586,19 +6586,39 @@ $('tdAuthLogout').addEventListener('click', async () => { if (await ready()) fb.
     return (Math.max.apply(null, line.map(function (r) { return r.right; })) - Math.min.apply(null, line.map(function (r) { return r.left; }))) /
       (p.getBoundingClientRect().width - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight));
   }
+  /* Choose the widest width whose last lines come out (nearly) full, so every line has the same length */
   function fit(ps) {
-    var width = 0, max = 0;
-    ps.forEach(function (p) { p.style.width = ''; p.classList.remove('td-multi', 'td-full'); });
+    var max = 0;
+    ps.forEach(function (p) { p.style.width = ''; p.style.letterSpacing = ''; p.classList.remove('td-multi', 'td-full'); });
     ps.forEach(function (p) { max = Math.max(max, p.offsetWidth); });
     if (!max) return;
+    function set(w) { ps.forEach(function (p) { p.style.setProperty('width', w + 'px', 'important'); }); }
+    set(max);
+    var base = ps.map(lines), best = max, bestScore = -1;
+    for (var w = max; w >= max * 0.55; w -= 1) {
+      set(w);
+      var n = ps.map(lines);
+      if (n.some(function (v, i) { return v > base[i] + 1; })) break;
+      var score = Math.min.apply(null, ps.map(function (p, i) { return n[i] > 1 ? lastFill(p) : 1; }));
+      score = Math.min(score, 0.93);
+      if (score > bestScore) { bestScore = score; best = w; }
+      if (bestScore >= 0.93) break;
+    }
+    set(best);
+    /* if a last line is still short, open or tighten the letter spacing very slightly until it fills */
     ps.forEach(function (p) {
-      p.style.width = max + 'px';
-      if (lines(p) < 2) return;
-      var h = p.offsetHeight, lo = max / 2, hi = max;
-      while (hi - lo > 1) { var mid = (lo + hi) / 2; p.style.width = mid + 'px'; if (p.offsetHeight > h) lo = mid; else hi = mid; }
-      width = Math.max(width, Math.ceil(hi));
+      var n = lines(p);
+      if (n < 2 || lastFill(p) >= 0.93) return;
+      var normal = parseFloat(getComputedStyle(p).letterSpacing) || 0;
+      for (var i = 1; i <= 60; i++) {
+        var d = (i % 2 ? Math.ceil(i / 2) : -i / 2) * 0.02;
+        if (d < -0.3) continue;
+        p.style.setProperty('letter-spacing', (normal + d) + 'px', 'important');
+        if (lines(p) <= n + 1 && lastFill(p) >= 0.93) return;
+      }
+      p.style.letterSpacing = '';
     });
-    ps.forEach(function (p) { p.style.width = (width || max) + 'px'; p.classList.toggle('td-multi', lines(p) > 1); if (p.classList.contains('td-multi')) p.classList.toggle('td-full', lastFill(p) > 0.82); });
+    ps.forEach(function (p) { p.classList.toggle('td-multi', lines(p) > 1); if (p.classList.contains('td-multi')) p.classList.toggle('td-full', lastFill(p) > 0.82); });
   }
   groups.forEach(function (ps, box) {
     var last = 0;
