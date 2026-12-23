@@ -73,4 +73,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://talkingdutch.nl/inburgeringsexamen-wat-kun-je-verwachten.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talkingdutch.com/inburgering-exam-what-to-expect.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://talkingdutch.nl/inburgeringsexamen-wat-kun-je-verwachten.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkingdutch.com/inburgering-exam-what-to-expect.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://talkingdutch.nl/nt2-programma-1-of-2.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talkingdutch.com/nt2-programme-1-or-2.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://talkingdutch.nl/nt2-programma-1-of-2.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkingdutch.com/nt2-programme-1-or-2.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
