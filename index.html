@@ -589,7 +589,7 @@
   #blog .page-hero, #blog .page-content { text-align: center; }
 
   #courseware .page-title, #faq .page-title,
-  #services .page-title, #syllabus .page-title, #blog .page-title, #about .page-title { justify-content: flex-start; }
+  #services .page-title, #syllabus .page-title, #blog .page-title, #tutorials .page-title, #about .page-title { justify-content: flex-start; }
 
   /* keep body copy, tables, accordions and card interiors left-aligned */
   #courseware .content p, #faq .content p,
@@ -984,8 +984,8 @@
   html body #services.page .page-photo img { filter: sepia(0.15) saturate(0.9) brightness(0.6) !important; }
   html body #services.page .page-photo::after { background: radial-gradient(ellipse 70% 90% at 50% 45%, rgba(10,6,3,0.55), rgba(10,6,3,0.25) 75%, rgba(10,6,3,0.1)), linear-gradient(180deg, rgba(10,6,3,0.4), rgba(10,6,3,0.1) 22%, rgba(10,6,3,0.1) 60%, rgba(10,6,3,0.5)) !important; }
   /* Blog, Contact, Syllabus: same calm photo treatment as Packages */
-  html body :is(#blog, #syllabus).page .page-photo img { filter: sepia(0.15) saturate(0.9) brightness(0.6) !important; }
-  html body :is(#blog, #syllabus).page .page-photo::after { background: radial-gradient(ellipse 70% 90% at 50% 45%, rgba(10,6,3,0.55), rgba(10,6,3,0.25) 75%, rgba(10,6,3,0.1)), linear-gradient(180deg, rgba(10,6,3,0.4), rgba(10,6,3,0.1) 22%, rgba(10,6,3,0.1) 60%, rgba(10,6,3,0.5)) !important; }
+  html body :is(#blog, #syllabus, #tutorials).page .page-photo img { filter: sepia(0.15) saturate(0.9) brightness(0.6) !important; }
+  html body :is(#blog, #syllabus, #tutorials).page .page-photo::after { background: radial-gradient(ellipse 70% 90% at 50% 45%, rgba(10,6,3,0.55), rgba(10,6,3,0.25) 75%, rgba(10,6,3,0.1)), linear-gradient(180deg, rgba(10,6,3,0.4), rgba(10,6,3,0.1) 22%, rgba(10,6,3,0.1) 60%, rgba(10,6,3,0.5)) !important; }
   html body #contact.page > .page-photo img { filter: sepia(0.15) saturate(0.9) brightness(0.85) !important; }
   html body #contact.page > .page-photo::after { background: radial-gradient(ellipse 70% 90% at 50% 45%, rgba(10,6,3,0.5), rgba(10,6,3,0.2) 75%, rgba(10,6,3,0.08)), linear-gradient(180deg, rgba(10,6,3,0.4), rgba(10,6,3,0.1) 22%, rgba(10,6,3,0.1) 60%, rgba(10,6,3,0.5)) !important; }
   /* Darker transparent orange boxes (Packages) */
@@ -1269,7 +1269,7 @@
   html body .page .page-head { min-height: calc(var(--band) - 140px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; box-sizing: border-box; padding-bottom: 1.5rem; order: 0 !important; }
   html body .page .page-head.reveal-scroll { opacity: 1 !important; transform: none !important; filter: none !important; }
   html body .page .page-head .page-title { margin-top: 0 !important; }
-  html body :is(#syllabus, #blog) .page-hero { min-height: calc(var(--band) - 60px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  html body :is(#syllabus, #blog, #tutorials) .page-hero { min-height: calc(var(--band) - 60px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
   html body #home.page.page > .hero:not(.hero-end), html body #home .hero:not(.hero-end):first-of-type { min-height: calc(var(--band) - 60px) !important; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
   /* Photo band: content directly below the band (replaces the old 34vh/62vh gaps) */
   html body #home.page.page .hero + .home-section { margin-top: 2.5rem !important; }
@@ -1288,7 +1288,7 @@
   /* Title block exactly in the middle of the first screen on every page:
      each header starts at the very top of the window (behind the tab bar) and is one screen tall */
   html body .page .page-head { margin: calc(-80px - var(--nav-h, 62px)) 0 0 !important; min-height: var(--band) !important; padding: 0 !important; }
-  html body :is(#syllabus, #blog) .page-hero { margin-top: calc(-1 * var(--nav-h, 62px)) !important; min-height: var(--band) !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  html body :is(#syllabus, #blog, #tutorials) .page-hero { margin-top: calc(-1 * var(--nav-h, 62px)) !important; min-height: var(--band) !important; padding-top: 0 !important; padding-bottom: 0 !important; }
   html body #home.page.page > .hero:not(.hero-end), html body #home .hero:not(.hero-end):first-of-type { margin: calc(-1 * var(--nav-h, 62px)) 0 0 !important; min-height: var(--band) !important; padding-top: 0 !important; padding-bottom: 0 !important; }
   html body #home .hero:not(.hero-end) .hero-inner, html body #home .hero:not(.hero-end) .hero-text { min-height: 0 !important; height: auto !important; display: flex !important; flex-direction: column !important; justify-content: center !important; } html body #home .hero:not(.hero-end) .hero-text { flex: 0 0 auto !important; }
   html body #about.page.page .content > .page-head.page-head { margin-top: calc(-80px - var(--nav-h, 62px)) !important; }
@@ -3492,6 +3492,12 @@ html body #contact .book-path h3 { color: #FFA24D; font: 700 1rem 'Orbitron', sa
 html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
 @media (max-width: 600px) { html body #contact .book-paths { grid-template-columns: 1fr; } }
 </style>
+<style>
+  #tutorials .page-hero, #tutorials .page-content { text-align: center; }
+  #tutorials .tut-item { max-width: 860px; margin: 2rem auto 3rem; padding: 0 1rem; }
+  #tutorials .tut-item h2 { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; color: #F0DCB8; margin-bottom: 0.8rem; text-shadow: 0 1px 10px rgba(0,0,0,0.85); }
+  #tutorials iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(232,119,34,0.4); border-radius: 12px; background: #000; }
+</style>
 </head>
 <body>
 <div class="site-bg" id="siteBg"></div>
@@ -3517,6 +3523,7 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
   <a href="syllabus.html" onclick="show('syllabus'); return false;" id="tab-syllabus">Syllabus</a>
   <a href="faq.html" onclick="show('faq'); return false;" id="tab-faq">FAQ</a>
   <a href="blog.html" onclick="show('blog'); return false;" id="tab-blog">Blog</a>
+  <a href="tutorials.html" onclick="show(\'tutorials\'); return false;" id="tab-tutorials">Tutorials</a>
   <a href="contact.html" onclick="show('contact'); return false;" id="tab-contact" class="nav-contact">Contact</a>
   <button type="button" class="mnav-btn" id="mnavBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnavPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </nav>
@@ -4855,6 +4862,7 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
     syllabus:   { id: 'syllabusTitle',   white: 'Syllabus ', orange: 'Opties'  },
     faq:        { id: 'faqTitle',        white: 'Snelle ', orange: 'FAQ' },
     blog:       { id: 'blogTitle',       white: 'Taal', orange: 'blog' },
+    tutorials:  { id: 'tutorialsTitle',  white: 'Video ', orange: 'Tutorials' },
     about:      { id: 'aboutTitle',      white: 'Over ',           orange: 'ons'   },
     contact:    { id: 'contactTitle',    white: 'Direct ', orange: 'Contact' },
   };
@@ -4866,6 +4874,7 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
     syllabus:   ['syllabus'],
     faq:        ['faq'],
     blog:       ['blog'],
+    tutorials:  ['tutorials'],
     about:      ['about'],
     contact:    ['contact'],
   };
@@ -5133,7 +5142,7 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
 
   // Title tag per tab: '<page> | Talking Dutch'
   const __HOME_TITLE = document.title;
-  const __TAB_TITLES = {"about": "Over ons", "courseware": "Courseware", "services": "Pakketten & prijzen", "syllabus": "Syllabus A1 tot C2", "faq": "FAQ", "blog": "Blog", "contact": "Contact & boeken", "terms": "Algemene voorwaarden", "privacy": "Privacybeleid"};
+  const __TAB_TITLES = {"about": "Over ons", "courseware": "Courseware", "services": "Pakketten & prijzen", "syllabus": "Syllabus A1 tot C2", "faq": "FAQ", "blog": "Blog", "tutorials": "Tutorials", "contact": "Contact & boeken", "terms": "Algemene voorwaarden", "privacy": "Privacybeleid"};
   // Subtitle typewriter: types after the title; the untyped part keeps its space (no layout jump)
   const __subGen = new WeakMap();
   function typeSub(el, delay) {
@@ -5523,6 +5532,21 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
 </div>
 
 <!-- ══════════ BLOG ══════════ -->
+<div class="page" id="tutorials">
+  <figure class="page-photo"><picture><source media="(max-width: 700px)" srcset="courseware-bg-study-v19-m.webp"><img src="courseware-bg-study-v19.webp" alt="" loading="lazy"></picture></figure>
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-title" id="tutorialsTitle"></div><p class="page-sub">Videolessen van Talking Dutch</p>
+    </div>
+  </div>
+  <div class="page-content">
+    <div class="tut-item">
+      <h2>Les 4: Voedsel en drankjes</h2>
+      <iframe src="https://drive.google.com/file/d/1xelELvGpyoyh0R63a-GcdEeqZOuo4MKG/preview" title="Les 4: Voedsel en drankjes" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
 <div class="page" id="blog">
   <figure class="page-photo"><picture><source media="(max-width: 700px)" srcset="blog-bg-canal-evening-m.webp"><img src="blog-bg-canal-evening-v3.webp" alt="Amsterdamse grachtenpanden met een woonboot in de avond" loading="lazy" decoding="async"></picture></figure>
   <div class="page-hero">
@@ -5905,6 +5929,7 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
       <a href="syllabus.html" onclick="show('syllabus'); return false;">Syllabus</a>
       <a href="faq.html" onclick="show('faq'); return false;">FAQ</a>
       <a href="blog.html" onclick="show('blog'); return false;">Blog</a>
+      <a href="tutorials.html" onclick="show('tutorials'); return false;">Tutorials</a>
       <a href="contact.html" onclick="show('contact'); return false;">Contact</a>
     </div>
 
@@ -5972,7 +5997,7 @@ f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&d
 <script>
 /* Deep links: talkingdutch.xx/#about opens that page; the address bar follows the tabs */
 (function(){
-  var ids=['home','about','courseware','services','syllabus','faq','blog','contact','terms','privacy'];
+  var ids=['home','about','courseware','services','syllabus','faq','blog','tutorials','contact','terms','privacy'];
   function fromHash(){var h=(location.hash||'').replace('#','');if(ids.indexOf(h)>-1&&document.getElementById(h)&&typeof show==='function'){show(h);}}
   window.addEventListener('load',fromHash);window.addEventListener('hashchange',fromHash);
   if(typeof show==='function'){var o=show;window.show=show=function(id){o.apply(this,arguments);try{if(ids.indexOf(id)>-1&&history.replaceState)history.replaceState(null,'','#'+id);}catch(e){}};}
