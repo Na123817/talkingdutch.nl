@@ -3490,6 +3490,10 @@ html body #contact .book-path h3 { color: #FFA24D; font: 700 1rem 'Orbitron', sa
 html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
 @media (max-width: 600px) { html body #contact .book-paths { grid-template-columns: 1fr; } }
 </style>
+<style>
+/* Culture text: even left and right edges, including the last line, so each paragraph is a block */
+html body #home .culture-p { text-align: justify !important; text-align-last: justify !important; hyphens: manual; }
+</style>
 </head>
 <body>
 <div class="site-bg" id="siteBg"></div>
@@ -3556,8 +3560,8 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
       <div class="home-section-label">De cultuur</div>
       <h2 class="home-section-title sec-title" style="margin-bottom:1.2rem;">De Nederlandse Samenleving Begrijpen</h2>
       <div style="max-width:680px;margin:0 auto;">
-                <p style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;margin-bottom:1rem;">Het <em>poldermodel</em>, de Nederlandse gewoonte om te praten tot iedereen het eens is, zie je overal terug, van de politiek tot op kantoor. Wie zulke codes begrijpt, maakt echt contact met Nederlanders.</p>
-        <p style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;">Daarom hoort cultuur bij elke les. We behandelen gewoonten, humor, het dagelijks leven en sociale normen, want echt vloeiend spreken betekent dat je de mensen begrijpt, niet alleen de woorden.</p>
+                <p class="culture-p" style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;margin-bottom:1rem;">Nederlanders praten graag door tot iedereen het eens is. Dat zie je overal terug, van de politiek tot op kantoor, en als je zulke gewoonten kent, maak je makkelijker contact.</p>
+        <p class="culture-p" style="color:#f0e6d6;font-size:0.97rem;line-height:1.9;">Daarom hoort cultuur bij elke les. We behandelen gewoonten, humor, het dagelijks leven en sociale normen, want vloeiend spreken is mensen begrijpen, niet alleen woorden.</p>
       </div>
     </div>
   </div>
@@ -6555,6 +6559,28 @@ $('tdAuthLogout').addEventListener('click', async () => { if (await ready()) fb.
   if (typeof orig === 'function') window.show = function (id) { var r = orig.apply(this, arguments); try { play(id); } catch (e) {} return r; };
   function first() { var a = document.querySelector('.page.active'); if (a) play(a.id); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', first); else first();
+})();
+</script>
+<script>
+/* Culture text: shrink both paragraphs to the narrowest width that keeps their line count, so justified lines stay evenly filled */
+(function () {
+  var ps = document.querySelectorAll('#home .culture-p');
+  if (!ps.length) return;
+  var box = ps[0].parentElement, last = 0;
+  function fit() {
+    var max = box.clientWidth;
+    if (!max) return;
+    var width = 0;
+    ps.forEach(function (p) {
+      p.style.width = max + 'px';
+      var h = p.offsetHeight, lo = max / 2, hi = max;
+      while (hi - lo > 1) { var mid = (lo + hi) / 2; p.style.width = mid + 'px'; if (p.offsetHeight > h) lo = mid; else hi = mid; }
+      width = Math.max(width, Math.ceil(hi));
+    });
+    ps.forEach(function (p) { p.style.width = width + 'px'; p.style.marginLeft = p.style.marginRight = 'auto'; });
+  }
+  new ResizeObserver(function () { if (box.clientWidth !== last) { last = box.clientWidth; fit(); } }).observe(box);
+  if (document.fonts) document.fonts.ready.then(fit);
 })();
 </script>
 </body></html>
