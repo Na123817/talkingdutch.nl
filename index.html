@@ -3481,6 +3481,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
 </style>
 <style>
 /* Homepage trial button and the two booking paths on Contact */
+html body #home .aud-section .aud-book { display: flex !important; justify-content: center; margin: 0 0 3rem !important; }
 html body #home .hero-book { font: 700 0.95rem 'Orbitron', sans-serif; letter-spacing: 0.04em; color: #F0DCB8; background: transparent; border: 1px solid #FF7A1A; border-radius: 999px; padding: 0.95rem 1.7rem; cursor: pointer; }
 html body #home .hero-book:hover, html body #home .hero-book:focus-visible { background: rgba(255,122,26,0.22); }
 html body #contact .book-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 auto 2.5rem; max-width: 720px; }
@@ -3533,7 +3534,6 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
 
       <div class="hero-text">
         <h1 class="hero-title" id="heroTitle" style="margin:0;"><span id="heroLine1" style="display:block;min-height:1.2em;">Online Nederlands praten? Oefen privé met een moedertaalspreker</span></h1>
-        <div class="hero-cta"><button type="button" class="hero-book" onclick="bookTrial()">Boek je proefles van €12</button></div>
       </div>
     </div>
   </div>
@@ -3541,6 +3541,7 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
 
   <!-- ── WHO IT'S FOR ── -->
   <div class="home-section aud-section">
+    <div class="hero-cta aud-book"><button type="button" class="hero-book" onclick="bookTrial()">Boek je proefles van €12</button></div>
     <div class="home-section-label">Voor wie</div>
     <h2 class="home-section-title">Vind jouw startpunt</h2>
     <div class="aud-grid">
@@ -4785,7 +4786,7 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
   <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="faq-bg-focused-m.webp"><img src="faq-bg-focused.webp" alt="Vrouw typt op een laptop aan een witte tafel in een moderne bibliotheek met boekenkasten" loading="lazy" decoding="async"></picture></figure>
   <div class="content">
     
-    <div class="page-head"><div class="page-title" id="faqTitle"></div><p class="page-sub">Antwoorden over het cursusmateriaal, betalen en overige zaken</p>
+    <div class="page-head"><div class="page-title" id="faqTitle"></div><p class="page-sub">Vind antwoorden op je vragen over studeren bij Talking Dutch</p>
     </div>
     
     <div class="orange-panel">
