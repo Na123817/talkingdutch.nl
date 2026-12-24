@@ -3507,6 +3507,10 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
   #tutorials .tut-play:hover span, #tutorials .tut-play:focus-visible span { background: #E87722; color: #140c06; }
   #tutorials iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(232,119,34,0.4); border-radius: 12px; background: #000; }
 </style>
+<script>
+/* Opening a page directly (e.g. #tutorials): never show the homepage first */
+(function(){ if(/^#(about|services|courseware|syllabus|faq|blog|tutorials|contact|terms|privacy)$/.test(location.hash)){ var st=document.createElement('style'); st.id='td-boot'; st.textContent='#home{display:none!important}'; document.head.appendChild(st); } })();
+</script>
 </head>
 <body>
 <div class="site-bg" id="siteBg"></div>
@@ -5981,6 +5985,10 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
     <span>Docent: Jonathan van Hassel</span>
   </div>
 </footer>
+<script>
+/* All pages exist now: switch to the requested one without waiting for images */
+(function(){ var st=document.getElementById('td-boot'); if(!st) return; var h=location.hash.slice(1); if(h==='courseware') h='services'; if(document.getElementById(h)) show(h); st.remove(); })();
+</script>
 
 <script>
   const footerYear = document.getElementById('footerYear');
@@ -6027,7 +6035,7 @@ f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&d
 /* Deep links: talkingdutch.xx/#about opens that page; the address bar follows the tabs */
 (function(){
   var ids=['home','about','courseware','services','syllabus','faq','blog','tutorials','contact','terms','privacy'];
-  function fromHash(){var h=(location.hash||'').replace('#','');if(ids.indexOf(h)>-1&&document.getElementById(h)&&typeof show==='function'){show(h);}}
+  function fromHash(){var h=(location.hash||'').replace('#','');if(ids.indexOf(h)>-1&&document.getElementById(h)&&!document.getElementById(h).classList.contains('active')&&typeof show==='function'){show(h);}}
   window.addEventListener('load',fromHash);window.addEventListener('hashchange',fromHash);
   if(typeof show==='function'){var o=show;window.show=show=function(id){o.apply(this,arguments);try{if(ids.indexOf(id)>-1&&history.replaceState)history.replaceState(null,'','#'+id);}catch(e){}};}
 })();
