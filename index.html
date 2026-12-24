@@ -5545,7 +5545,7 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
   <div class="page-content">
     <div class="tut-item">
       <h2>Les 1: Begroetingen</h2>
-      <button type="button" class="tut-play" data-src="https://drive.google.com/file/d/1seTYdn25Vb4lmIOSl1ZY9EfUXzpR3Uwn/preview" data-title="Les 1: Begroetingen" aria-label="Speel: Les 1: Begroetingen"><span aria-hidden="true">&#9654;</span></button>
+      <button type="button" class="tut-play" data-src="https://www.youtube-nocookie.com/embed/ysXuWQEM4l4?autoplay=1&rel=0" data-title="Les 1: Begroetingen" aria-label="Speel: Les 1: Begroetingen"><span aria-hidden="true">&#9654;</span></button>
     </div>
     <div class="tut-item">
       <h2>Les 2: Alfabet, nummers en kleuren</h2>
@@ -6633,7 +6633,7 @@ html body .td-block.td-multi:not(#_):not(#_).td-full { text-align-last: justify 
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.tut-play'); if (!b) return;
   var f = document.createElement('iframe');
-  f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
+  f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
   b.replaceWith(f);
 });
 </script>
