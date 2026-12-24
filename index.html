@@ -3496,6 +3496,9 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
   #tutorials .page-hero, #tutorials .page-content { text-align: center; }
   #tutorials .tut-item { max-width: 860px; margin: 2rem auto 3rem; padding: 0 1rem; }
   #tutorials .tut-item h2 { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; color: #F0DCB8; margin-bottom: 0.8rem; text-shadow: 0 1px 10px rgba(0,0,0,0.85); }
+  #tutorials .tut-play { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(232,119,34,0.4); border-radius: 12px; background: rgba(20,12,6,0.85); cursor: pointer; }
+  #tutorials .tut-play span { display: flex; align-items: center; justify-content: center; width: 68px; height: 68px; border-radius: 50%; border: 2px solid #E87722; color: #E87722; font-size: 1.6rem; padding-left: 5px; }
+  #tutorials .tut-play:hover span, #tutorials .tut-play:focus-visible span { background: #E87722; color: #140c06; }
   #tutorials iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(232,119,34,0.4); border-radius: 12px; background: #000; }
 </style>
 </head>
@@ -5542,27 +5545,27 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
   <div class="page-content">
     <div class="tut-item">
       <h2>Les 1: Begroetingen</h2>
-      <iframe src="https://drive.google.com/file/d/1seTYdn25Vb4lmIOSl1ZY9EfUXzpR3Uwn/preview" title="Les 1: Begroetingen" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <button type="button" class="tut-play" data-src="https://drive.google.com/file/d/1seTYdn25Vb4lmIOSl1ZY9EfUXzpR3Uwn/preview" data-title="Les 1: Begroetingen" aria-label="Speel: Les 1: Begroetingen"><span aria-hidden="true">&#9654;</span></button>
     </div>
     <div class="tut-item">
       <h2>Les 2: Alfabet, nummers en kleuren</h2>
-      <iframe src="https://drive.google.com/file/d/1lym7J9br0av0AF_dHj3U-h0b-4oKSHOT/preview" title="Les 2: Alfabet, nummers en kleuren" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <button type="button" class="tut-play" data-src="https://drive.google.com/file/d/1lym7J9br0av0AF_dHj3U-h0b-4oKSHOT/preview" data-title="Les 2: Alfabet, nummers en kleuren" aria-label="Speel: Les 2: Alfabet, nummers en kleuren"><span aria-hidden="true">&#9654;</span></button>
     </div>
     <div class="tut-item">
       <h2>Les 3: Leven in Nederland</h2>
-      <iframe src="https://drive.google.com/file/d/1PZlqdt1IfJjj-U07aZCoSpSLcuwn8QWU/preview" title="Les 3: Leven in Nederland" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <button type="button" class="tut-play" data-src="https://drive.google.com/file/d/1PZlqdt1IfJjj-U07aZCoSpSLcuwn8QWU/preview" data-title="Les 3: Leven in Nederland" aria-label="Speel: Les 3: Leven in Nederland"><span aria-hidden="true">&#9654;</span></button>
     </div>
     <div class="tut-item">
       <h2>Les 4: Voedsel en drankjes</h2>
-      <iframe src="https://drive.google.com/file/d/1xelELvGpyoyh0R63a-GcdEeqZOuo4MKG/preview" title="Les 4: Voedsel en drankjes" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <button type="button" class="tut-play" data-src="https://drive.google.com/file/d/1xelELvGpyoyh0R63a-GcdEeqZOuo4MKG/preview" data-title="Les 4: Voedsel en drankjes" aria-label="Speel: Les 4: Voedsel en drankjes"><span aria-hidden="true">&#9654;</span></button>
     </div>
     <div class="tut-item">
       <h2>Les 5: Dieren</h2>
-      <iframe src="https://drive.google.com/file/d/1_VoHop9YB7z_uHZ_JaTvDmjSWKfl2uR1/preview" title="Les 5: Dieren" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <button type="button" class="tut-play" data-src="https://drive.google.com/file/d/1_VoHop9YB7z_uHZ_JaTvDmjSWKfl2uR1/preview" data-title="Les 5: Dieren" aria-label="Speel: Les 5: Dieren"><span aria-hidden="true">&#9654;</span></button>
     </div>
     <div class="tut-item">
       <h2>Les 29: Trivia</h2>
-      <iframe src="https://drive.google.com/file/d/1m5i92TJ-jl_SW8R16muuDPYpugFnWUE4/preview" title="Les 29: Trivia" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <button type="button" class="tut-play" data-src="https://drive.google.com/file/d/1m5i92TJ-jl_SW8R16muuDPYpugFnWUE4/preview" data-title="Les 29: Trivia" aria-label="Speel: Les 29: Trivia"><span aria-hidden="true">&#9654;</span></button>
     </div>
   </div>
 </div>
@@ -6624,5 +6627,14 @@ html body .td-block.td-multi:not(#_):not(#_).td-full { text-align-last: justify 
     if (document.fonts) document.fonts.ready.then(function () { fit(ps); });
   });
 })();
+</script>
+<script>
+/* Video players load only when the visitor presses play */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.tut-play'); if (!b) return;
+  var f = document.createElement('iframe');
+  f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
+  b.replaceWith(f);
+});
 </script>
 </body></html>
