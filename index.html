@@ -3541,7 +3541,7 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
   <a href="syllabus.html" onclick="show('syllabus'); return false;" id="tab-syllabus">Syllabus</a>
   <a href="faq.html" onclick="show('faq'); return false;" id="tab-faq">FAQ</a>
   <a href="blog.html" onclick="show('blog'); return false;" id="tab-blog">Blog</a>
-  <a href="tutorials.html" onclick="show(\'tutorials\'); return false;" id="tab-tutorials">Tutorials</a>
+  <a href="tutorials.html" onclick="show('tutorials'); return false;" id="tab-tutorials">Tutorials</a>
   <a href="contact.html" onclick="show('contact'); return false;" id="tab-contact" class="nav-contact">Contact</a>
   <button type="button" class="mnav-btn" id="mnavBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnavPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </nav>
@@ -4810,7 +4810,7 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
 <!-- ══════════ FAQ ══════════ -->
 <div class="page" id="faq">
   <style>html body #faq.page .page-photo img { object-position: 50% 12% !important; }</style>
-  <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="faq-bg-canalparade-v3-m.webp"><img src="faq-bg-canalparade-v3.webp" alt="Mensen in oranje op een boot tijdens een Nederlands grachtenfeest" loading="lazy" decoding="async"></picture></figure>
+  <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="faq-bg-giethoorn-m.webp"><img src="faq-bg-giethoorn.webp" alt="Mensen op een rondvaartboot langs een huis met rieten dak in een Nederlands dorp" loading="lazy" decoding="async"></picture></figure>
   <div class="content">
     
     <div class="page-head"><div class="page-title" id="faqTitle"></div><p class="page-sub">Vind antwoorden op je vragen over studeren bij Talking Dutch</p>
@@ -6042,6 +6042,9 @@ f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&d
   var ids=['home','about','courseware','services','syllabus','faq','blog','tutorials','contact','terms','privacy'];
   function fromHash(){var h=(location.hash||'').replace('#','');if(ids.indexOf(h)>-1&&document.getElementById(h)&&!document.getElementById(h).classList.contains('active')&&typeof show==='function'){show(h);}}
   window.addEventListener('load',fromHash);window.addEventListener('hashchange',fromHash);
+  /* The browser jumps to the #section on arrival, which would push the tabs off screen */
+  function toTop(){if(ids.indexOf((location.hash||'').slice(1))>-1)window.scrollTo({top:0,behavior:'instant'});}
+  window.addEventListener('load',function(){toTop();requestAnimationFrame(toTop);setTimeout(toTop,150);});
   if(typeof show==='function'){var o=show;window.show=show=function(id){o.apply(this,arguments);try{if(ids.indexOf(id)>-1&&history.replaceState)history.replaceState(null,'','#'+id);}catch(e){}};}
 })();
 </script>
