@@ -3467,7 +3467,6 @@ html body nav .nav-logo, html body nav .nav-logo:hover, html body nav .nav-logo:
 @media (min-width: 1101px) {
   html body nav > a[id^="tab-"] { display: inline-flex !important; align-items: center; box-sizing: border-box; height: 40px; padding: 0 0.8rem !important; line-height: 1 !important; border-radius: 999px !important; }
   html body nav > a[id^="tab-"]:hover, html body nav > a[id^="tab-"].active { background: rgba(232,119,34,0.14) !important; }
-  html body nav > a#tab-contact.active:not(:hover) { background: transparent !important; }
 /* Page titles: orange of the idle tabs; footer headings: no underline; TD logo: bigger glow on hover */
 html body .page-title .orange-part { color: #e87722 !important; -webkit-text-fill-color: #e87722 !important; }
 html body .footer-col-heading::after { display: none !important; }
@@ -3478,7 +3477,6 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
 html body nav > a[id^="tab-"] { color: #e87722 !important; -webkit-text-fill-color: #e87722 !important; transition: color .3s ease, background-color .3s ease, text-shadow .3s ease; }
 html body nav > a[id^="tab-"].active { color: #FFA24D !important; -webkit-text-fill-color: #FFA24D !important; }
 html body nav > a[id^="tab-"]:hover { color: #FFB366 !important; -webkit-text-fill-color: #FFB366 !important; text-shadow: 0 0 12px rgba(232,119,34,0.7), 0 0 3px #0a0603 !important; background: rgba(232,119,34,0.14) !important; }
-html body nav > a#tab-contact.active:not(:hover) { background: transparent !important; }
 /* Page titles: orange of the idle tabs; footer headings: no underline; TD logo: bigger glow on hover */
 html body .page-title .orange-part { color: #e87722 !important; -webkit-text-fill-color: #e87722 !important; }
 html body .footer-col-heading::after { display: none !important; }
@@ -3529,7 +3527,7 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
     <feComponentTransfer in="bA" result="bHi"><feFuncA type="table" tableValues="0 0 0 0 0 0.05 0.45 1"/></feComponentTransfer>
     <feComposite in="rHi" in2="gHi" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="rg"/>
     <feComposite in="rg" in2="bHi" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="whiteMask"/>
-    <feFlood flood-color="#F0A15A" result="orange"/>
+    <feFlood flood-color="#F9D3AE" result="orange"/>
     <feBlend in="orange" in2="SourceGraphic" mode="multiply" result="tinted"/>
     <feComposite in="tinted" in2="whiteMask" operator="in" result="whites"/>
     <feComposite in="SourceGraphic" in2="whiteMask" operator="out" result="rest"/>
