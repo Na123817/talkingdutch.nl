@@ -6668,4 +6668,62 @@ document.addEventListener('click', function (e) {
 <style id="td-home-library">@media not all and (max-width: 600px) and (orientation: portrait) { html body #home.page.page.page figure.page-photo img { filter: brightness(0.9) saturate(1.05) !important; } }</style>
 <style id="td-syllabus-dim">html body #syllabus.page.page.page.page figure.page-photo img { filter: brightness(0.7) saturate(0.95) !important; }</style>
 <style id="td-title-contrast">@media not all and (max-width: 600px) and (orientation: portrait) { html body #tutorials.page.page.page figure.page-photo img { filter: brightness(0.55) saturate(0.9) !important; } html body #faq.page.page.page.page figure.page-photo img { filter: brightness(0.65) saturate(0.95) !important; } } @media (max-width: 600px) and (orientation: portrait) { html body #tutorials.page.page.page figure.page-photo img { filter: brightness(0.75) !important; } html body #faq.page.page.page.page figure.page-photo img { filter: brightness(0.8) !important; } } html body :is(#tutorials, #faq, #syllabus).page.page.page :is(.page-sub, .page-hero-inner, .page-hero-inner *) { text-shadow: 0 2px 6px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.85) !important; }</style>
+<style id="td-title-shade">
+html body .page .page-sub,
+html body #home #heroLine1,
+html body #terms .page-title,
+html body #privacy .page-title {
+  position: relative !important;
+  isolation: isolate;
+}
+html body .page .page-sub::before,
+html body #home #heroLine1::before,
+html body #terms .page-title::before,
+html body #privacy .page-title::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  translate: -50% -50% !important;
+  width: var(--td-shade-w, 12rem) !important;
+  height: var(--td-shade-h, calc(100% + 1.5rem)) !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+  background: radial-gradient(ellipse at center, rgba(10,6,3,0.42) 0%, rgba(10,6,3,0.16) 50%, rgba(10,6,3,0) 74%) !important;
+}
+</style>
+<script id="td-title-shade-js">
+(function () {
+  var SEL = '.page .page-sub, #heroLine1, #terms .page-title, #privacy .page-title';
+  function measure(el) {
+    if (!el.getClientRects().length) return;
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var text = range.getBoundingClientRect();
+    var box = el.getBoundingClientRect();
+    if (!box.height) return;
+    var textW = Math.max(text.width, 24);
+    el.style.setProperty('--td-shade-w', Math.ceil(Math.min(box.width, textW) + 52) + 'px');
+    el.style.setProperty('--td-shade-h', Math.ceil(box.height + 26) + 'px');
+  }
+  function measureAll() { document.querySelectorAll(SEL).forEach(measure); }
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; measureAll(); });
+  }
+  measureAll();
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  var obs = new MutationObserver(schedule);
+  document.querySelectorAll(SEL).forEach(function (el) {
+    obs.observe(el, { childList: true, characterData: true, subtree: true });
+  });
+  document.querySelectorAll('.page').forEach(function (page) {
+    obs.observe(page, { attributes: true, attributeFilter: ['class'] });
+  });
+})();
+</script>
 </body></html>
