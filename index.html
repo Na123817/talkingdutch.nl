@@ -3502,14 +3502,14 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
   @media (max-width: 700px) { html body #tutorials.page .page-hero-inner { translate: 0 8vh; } }
   #tutorials .tut-item { max-width: 520px; margin: 2rem auto 3rem; padding: 0 1rem; }
   #tutorials .tut-item h2 { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; color: #F0DCB8; margin-bottom: 0.8rem; text-shadow: 0 1px 10px rgba(0,0,0,0.85); }
-  #tutorials .tut-play { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(232,119,34,0.4); border-radius: 12px; background: rgba(20,12,6,0.85); cursor: pointer; }
-  #tutorials .tut-play { position: relative; overflow: hidden; padding: 0; }
-  #tutorials .tut-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  #tutorials .tut-play::before { content: ""; position: absolute; inset: 0; background: rgba(232,119,34,0.07); pointer-events: none; z-index: 1; }
-  #tutorials .tut-play span { position: relative; z-index: 2; background: rgba(20,12,6,0.65); }
-  #tutorials .tut-play span { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 2px solid #E87722; color: #E87722; font-size: 1.35rem; padding-left: 4px; }
+  #tutorials .tut-play, #about .tut-play { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(232,119,34,0.4); border-radius: 12px; background: rgba(20,12,6,0.85); cursor: pointer; }
+  #tutorials .tut-play, #about .tut-play { position: relative; overflow: hidden; padding: 0; }
+  #tutorials .tut-play img, #about .tut-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #tutorials .tut-play::before, #about .tut-play::before { content: ""; position: absolute; inset: 0; background: rgba(232,119,34,0.07); pointer-events: none; z-index: 1; }
+  #tutorials .tut-play span, #about .tut-play span { position: relative; z-index: 2; background: rgba(20,12,6,0.65); }
+  #tutorials .tut-play span, #about .tut-play span { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 2px solid #E87722; color: #E87722; font-size: 1.35rem; padding-left: 4px; }
   @media (max-width: 600px) { #tutorials .tut-item { max-width: 320px; } #tutorials .tut-play span { width: 48px; height: 48px; font-size: 1.15rem; } }
-  #tutorials .tut-play:hover span, #tutorials .tut-play:focus-visible span { background: #E87722; color: #140c06; }
+  #tutorials .tut-play:hover span, #about .tut-play:hover span, #tutorials .tut-play:focus-visible span, #about .tut-play:focus-visible span { background: #E87722; color: #140c06; }
   #tutorials iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(232,119,34,0.4); border-radius: 12px; background: #000; }
 </style>
 <script>
@@ -5432,6 +5432,11 @@ html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
 
   
 
+
+    <div class="about-video" style="box-sizing:border-box;width:100%;margin:0 auto 3.5rem;max-width:640px;">
+      <h2 class="home-section-title sec-title" style="margin-bottom:1.2rem;text-align:center;">Maak kennis met je docent</h2>
+      <button type="button" class="tut-play" data-src="https://www.youtube-nocookie.com/embed/gl6jnhbYuX8?autoplay=1&rel=0" data-title="Maak kennis met je docent (video)" aria-label="Video afspelen: Maak kennis met je docent (video)"><img src="https://i.ytimg.com/vi/gl6jnhbYuX8/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<=120)this.src='https://i.ytimg.com/vi/gl6jnhbYuX8/hqdefault.jpg'" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/gl6jnhbYuX8/hqdefault.jpg'"><span aria-hidden="true">&#9654;</span></button>
+    </div>
 
     <!-- Why Dutch section -->
     <div style="margin-bottom:3.5rem;">
